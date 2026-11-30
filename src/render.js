@@ -99,26 +99,23 @@ export function render(root, ctx) {
   const consiglio = latestConsiglio(ctx);
 
   root.innerHTML = `
-    <header class="topbar">
-      <div class="frame bar">
-        <a class="brand" href="#top">${esc(SITE_NAME)}</a>
-        <nav class="topnav" aria-label="Sezioni">
-          <a href="#diario">Diario</a>
-          <a href="#appendice">Appendice</a>
-        </nav>
-        <p class="now">${esc(giorno)}</p>
-      </div>
-      <div class="frame outcome-strip">${outcomePanel(outcome, esito, "strip", consiglio)}</div>
+    <header class="topline">
+      <a class="brand" href="#top">${esc(SITE_NAME)}</a>
+      <nav aria-label="Sezioni">
+        <a href="#diario">Diario</a>
+        <a href="#appendice">Appendice</a>
+      </nav>
+      <span class="now">${esc(giorno)}</span>
     </header>
-    <div class="frame shell" id="top">
+    <div class="shell" id="top">
       <div class="maincol">
       ${mast(pr10, plan, lag, ctx)}
       <main id="diario">
-        ${consiglio ? `<section class="advice advice-home" aria-label="Consiglio dell'AI per il prossimo giorno">${adviceBody(consiglio, true)}</section>` : ""}
+        ${consiglio ? `<section class="doc consiglio-doc" aria-label="Consiglio dell'AI">${adviceBody(consiglio)}</section>` : ""}
         ${logbook(ctx)}
         <details class="appendix" id="appendice">
           <summary>Appendice strumenti</summary>
-          <p class="dek">I grafici restano qui, fuori dal diario. Si aprono quando servono. Un giorno nuovo nel dataset compare sopra, da solo.</p>
+          <p class="dek">Grafici. Si aprono solo qui.</p>
           ${recupero(ctx, days, from, to, start, latest, hrvSpans, sleepBase)}
           ${allenamento(ctx, days, weeks, from, to, start, latest, cap, planKm, novZones, expZones, zoneLegend)}
           ${efficienza(ctx, runs, expRuns, from, to, start, formula, speeds)}
@@ -161,19 +158,16 @@ function wireLog(root) {
 
 function mast(pr10, plan, lag, ctx) {
   return `
-    <section class="mast">
-      <div class="hero-kicker">
-        <p class="kicker">Diario di bordo · ${esc(ATHLETE_CITY)} · N = 1</p>
-        <svg class="regmark" viewBox="0 0 28 28" aria-hidden="true">
-          <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="1"></circle>
-          <path d="M14 0v5M14 23v5M0 14h5M23 14h5" stroke="currentColor" stroke-width="1"></path>
-          <circle cx="14" cy="14" r="2.1" fill="var(--coral)" stroke="none"></circle>
-        </svg>
-      </div>
-      <h1>${esc(SITE_NAME)}</h1>
-      <p class="question">${esc(RESEARCH_QUESTION)}</p>
-      <p class="identity">${esc(ATHLETE_NAME)}. Corsa. Primato sui 10 km ${esc(pr10?.time || "—")}, obiettivo ${esc(plan.goal.target_time)}. Dal ${esc(longDate(EXPERIMENT_START))}.</p>
-      ${lag > 0 ? `<p class="lag">I dati si fermano al ${esc(longDate(ctx.meta.data_as_of))}.</p>` : ""}
+    <section class="doc">
+      <header class="sheet-top">
+        <span>Diario</span>
+        <span>${esc(ATHLETE_NAME)}, ${esc(ATHLETE_CITY)}</span>
+        <span class="sq" aria-hidden="true"></span>
+      </header>
+      <h1>Aeon</h1>
+      <p class="lede">${esc(RESEARCH_QUESTION)}</p>
+      <p class="meta">${esc(pr10?.time || "—")} sui 10 km. Obiettivo ${esc(plan.goal.target_time)}. Dal ${esc(longDate(EXPERIMENT_START))}.</p>
+      ${lag > 0 ? `<p class="meta">Dati al ${esc(longDate(ctx.meta.data_as_of))}.</p>` : ""}
     </section>
   `;
 }
@@ -223,56 +217,44 @@ function logPage(ctx, page, latest) {
   const ready = daily.oura_readiness != null ? num(daily.oura_readiness, 0) : "—";
   const temp = daily.oura_temp_dev != null ? `${signed(daily.oura_temp_dev, 2)} °C` : "senza Oura";
   return `
-    <article class="log" id="${id}">
-      <header class="log-head">
-        <a class="log-num" href="#${id}" data-giorno="${id}">${esc(pad3(n))}</a>
-        <div>
-          <p class="log-when"><a href="#${id}" data-giorno="${id}">${esc(when)}</a></p>
-          <h2>${esc(title)}</h2>
-        </div>
-        <p class="log-status ${statusClass(status)}">${esc(status)}</p>
+    <article class="doc log" id="${id}">
+      <header class="sheet-top">
+        <a href="#${id}" data-giorno="${id}">Giorno ${esc(pad3(n))}</a>
+        <a href="#${id}" data-giorno="${id}">${esc(when.replace(/^Giorno \d+ · /, ""))}</a>
+        <span class="pill ${statusClass(status)}">${esc(status)}</span>
       </header>
+      <h2>${esc(title)}</h2>
       ${adviceBlock(note?.consiglio)}
-      <div class="inst" aria-label="Letture del giorno">
+      <table class="measure">
+        <thead>
+          <tr>
+            <th>FC riposo</th>
+            <th>HRV</th>
+            <th>Sonno</th>
+            <th>Readiness</th>
+            <th>Carico</th>
+            <th>Corsa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-l="FC riposo">${esc(daily.resting_hr == null ? "—" : num(daily.resting_hr, 0))}<span>bpm</span></td>
+            <td data-l="HRV">${esc(daily.hrv_ms == null ? "—" : num(daily.hrv_ms, 0))}<span>${esc(daily.ln_rmssd == null ? "ms" : `ln ${num(daily.ln_rmssd, 2)}`)}</span>${sparkline(hrv, status !== "OK")}</td>
+            <td data-l="Sonno">${esc(hours(daily.sleep_h))}<span>${esc(daily.sleep_score == null ? "—" : num(daily.sleep_score, 0))}</span></td>
+            <td data-l="Readiness">${esc(ready)}<span>${esc(temp)}</span></td>
+            <td data-l="Carico">${esc(num(daily.training_load, 0))}<span>TSB ${esc(signed(daily.tsb, 1))}</span></td>
+            <td data-l="Corsa" class="${paceAlert ? "mark" : ""}">${esc(paceBit || "riposo")}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">${esc(observation)}</p>
+      <div class="split">
         <div>
-          <p class="kicker">FC riposo</p>
-          <p class="v">${esc(daily.resting_hr == null ? "—" : num(daily.resting_hr, 0))}</p>
-          <p class="sub">bpm</p>
-        </div>
-        <div>
-          <p class="kicker">HRV</p>
-          <p class="v">${esc(daily.hrv_ms == null ? "—" : num(daily.hrv_ms, 0))}</p>
-          <p class="sub">${esc(daily.ln_rmssd == null ? "ms" : `ln ${num(daily.ln_rmssd, 2)}`)}</p>
-          ${sparkline(hrv, status !== "OK")}
-        </div>
-        <div>
-          <p class="kicker">Sonno</p>
-          <p class="v">${esc(hours(daily.sleep_h))}</p>
-          <p class="sub">${esc(daily.sleep_score == null ? "senza punteggio" : `punteggio ${num(daily.sleep_score, 0)}`)}</p>
-        </div>
-        <div>
-          <p class="kicker">Readiness</p>
-          <p class="v">${esc(ready)}</p>
-          <p class="sub">${esc(temp)}</p>
-        </div>
-        <div>
-          <p class="kicker">Carico</p>
-          <p class="v">${esc(num(daily.training_load, 0))}</p>
-          <p class="sub">TSB ${esc(signed(daily.tsb, 1))}</p>
-        </div>
-        <div class="inst-run">
-          <p class="kicker">Allenamento</p>
-          <p class="v ${paceAlert ? "alert" : ""}">${esc(paceBit || "riposo")}</p>
-        </div>
-      </div>
-      <p class="log-obs">${esc(observation)}</p>
-      <div class="log-split">
-        <div>
-          <p class="kicker">Decisione</p>
+          <p class="label">Decisione</p>
           <p>${esc(decision)}</p>
         </div>
         <div>
-          <p class="kicker">Esito</p>
+          <p class="label">Esito</p>
           <p>${esc(esito)}</p>
         </div>
       </div>
@@ -312,28 +294,23 @@ function latestConsiglio(ctx) {
   return null;
 }
 
-function adviceBody(consiglio, home) {
+function adviceBody(consiglio) {
   const when = consiglio.per ? longDate(consiglio.per) : "";
   const poi = Array.isArray(consiglio.poi) ? consiglio.poi : [];
   return `
-    <p class="kicker">Consiglio dell’AI${when ? ` · per il ${esc(when)}` : ""}</p>
-    <p class="${home ? "advice-cosa advice-cosa-home" : "advice-cosa"}">${esc(consiglio.cosa || "Non ancora scritto.")}</p>
-    ${consiglio.target ? `<p class="advice-target">${esc(consiglio.target)}</p>` : ""}
-    ${poi.length ? `<ul class="advice-poi">${poi.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
-    ${consiglio.perche ? `<p class="advice-why">${esc(consiglio.perche)}</p>` : ""}
+    <p class="label">Consiglio dell’AI${when ? ` · ${esc(when)}` : ""}</p>
+    <p class="cosa">${esc(consiglio.cosa || "Non ancora scritto.")}</p>
+    ${consiglio.target ? `<p class="target">${esc(consiglio.target)}</p>` : ""}
+    ${poi.length ? `<ul class="poi">${poi.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
+    ${consiglio.perche ? `<p class="why">${esc(consiglio.perche)}</p>` : ""}
   `;
 }
 
 function adviceBlock(consiglio) {
   if (!consiglio) {
-    return `
-      <div class="advice">
-        <p class="kicker">Consiglio dell’AI</p>
-        <p class="advice-cosa">Non ancora scritto.</p>
-      </div>
-    `;
+    return `<div class="consiglio"><p class="label">Consiglio dell’AI</p><p class="cosa">Non ancora scritto.</p></div>`;
   }
-  return `<div class="advice">${adviceBody(consiglio, false)}</div>`;
+  return `<div class="consiglio">${adviceBody(consiglio)}</div>`;
 }
 
 function outcomePanel(outcome, esito, variant, consiglio) {
@@ -356,7 +333,7 @@ function outcomePanel(outcome, esito, variant, consiglio) {
           <p class="outcome-status ${statusClass(outcome.status)}">${esc(outcome.status)}</p>
         </div>
         <p class="outcome-line">${esc(outcome.line)}</p>
-        ${consiglio?.cosa ? `<p class="advice-strip"><span class="kicker">Consiglio dell’AI</span> ${esc(consiglio.cosa)}</p>` : ""}
+        ${consiglio?.cosa ? `<p class="side-next">${esc(consiglio.cosa)}</p>` : ""}
         <div class="delta-row">${rows}</div>
       </div>
     `;
@@ -366,7 +343,7 @@ function outcomePanel(outcome, esito, variant, consiglio) {
       <p class="kicker">${esc(esito)}</p>
       <p class="outcome-status ${statusClass(outcome.status)}">${esc(outcome.status)}</p>
       <p class="outcome-line">${esc(outcome.line)}</p>
-      ${consiglio?.cosa ? `<div class="outcome-advice"><p class="kicker">Consiglio dell’AI</p><p class="outcome-advice-cosa">${esc(consiglio.cosa)}</p>${consiglio.target ? `<p class="outcome-advice-target">${esc(consiglio.target)}</p>` : ""}</div>` : ""}
+      ${consiglio?.cosa ? `<p class="label">Consiglio</p><p class="side-next">${esc(consiglio.cosa)}</p>${consiglio.target ? `<p class="side-target">${esc(consiglio.target)}</p>` : ""}` : ""}
       <p class="kicker outcome-since">Dal giorno 1</p>
       <ul class="deltas">${rows}</ul>
       <p class="outcome-foot">HRV e FC a riposo: 7 giorni contro i 60 precedenti. FC al passo: scarto medio dal giorno 1. CTL: contro la vigilia.</p>
@@ -553,8 +530,8 @@ function recupero(ctx, days, from, to, start, latest, hrvSpans, sleepBase) {
   return `
     <section class="section" id="recupero">
       <p class="sec-num">02 — Recupero</p>
-      <h2>La notte decide il giorno.</h2>
-      <p class="dek">HRV in lnRMSSD, contro la banda dei 60 giorni precedenti. La media a 7 giorni è in corallo dal giorno 1. Il grigio prima del 27 novembre è la baseline: si vede, non si allena.</p>
+      <h2>Recupero</h2>
+      <p class="dek">HRV in lnRMSSD, banda sui 60 giorni precedenti. Dal 27 novembre la linea è nera. Prima è la baseline, in grigio.</p>
       ${fig("c-hrv", "HRV notturna", "lnRMSSD e banda personale", hrvNote)}
       <div class="grid-2">
         ${fig("c-rhr", "FC a riposo", "Contro la baseline", rhrNote, "short")}
@@ -643,8 +620,8 @@ function allenamento(ctx, days, weeks, from, to, start, latest, cap, planKm, nov
   return `
     <section class="section" id="allenamento">
       <p class="sec-num">03 — Allenamento</p>
-      <h2>Carico, forma, chilometri.</h2>
-      <p class="dek">CTL e ATL sono medie mobili esponenziali del training load Garmin. La forma, TSB, è il cronico meno l’acuto di ieri. Il tetto del blocco è ${esc(String(cap))} km.</p>
+      <h2>Carico</h2>
+      <p class="dek">CTL a 42 giorni, ATL a 7. TSB è il cronico meno l’acuto di ieri. Tetto ${esc(String(cap))} km a settimana.</p>
       <p class="lead">Al ${esc(longDate(latest.date))} il cronico è ${esc(num(latest.ctl, 1))}, l’acuto ${esc(num(latest.atl, 1))}, la forma ${esc(signed(latest.tsb, 1))}. L’ACWR è ${esc(num(latest.acwr, 2))}.</p>
       ${fig("c-ctl", "Banister", "CTL in nero, ATL tratteggiato", "Unità arbitrarie del training load. Il valore del 1 novembre contiene già lo storico: la curva non parte da zero.")}
       <div class="grid-2">
@@ -743,8 +720,8 @@ function efficienza(ctx, runs, expRuns, from, to, start, formula, speeds) {
   return `
     <section class="section" id="efficienza">
       <p class="sec-num">04 — Efficienza aerobica</p>
-      <h2>Stesso passo, quale cuore.</h2>
-      <p class="dek">${esc(formula)}. Positivo vuol dire un cuore più caro del solito. Il modello vive tra ${esc(num(speeds[0], 2))} e ${esc(num(speeds[1], 2))} m/s, cioè ${esc(paceHi)}–${esc(paceLo)}/km.</p>
+      <h2>Efficienza</h2>
+      <p class="dek">${esc(formula)}. Sopra zero il cuore costa di più del solito. Vale tra ${esc(num(speeds[0], 2))} e ${esc(num(speeds[1], 2))} m/s (${esc(paceHi)}–${esc(paceLo)}/km).</p>
       <p class="lead">${esc(sentence)}</p>
       ${fig("c-hr", "Scarto", "FC misurata meno FC attesa", `DS tra corse circa ${num(sd, 1)} bpm. +5 è attenzione, +8 è allerta. I pallini vuoti sono attenzione, quelli pieni allerta. Le sedute fuori finestra, come i 4×4′, non hanno uno scarto.`)}
       ${fig("c-dec", "Disaccoppiamento", "Solo le corse facili", "Calo del rapporto passo/FC tra la prima e la seconda metà, primi 5 minuti esclusi. Sotto il 5% il passo regge. Dal 10%, in una corsa facile, è allerta. Vale se la FC media sta sotto 145 e il passo è regolare.")}
@@ -778,8 +755,8 @@ function obiettivo(ctx, pr10, plan) {
   return `
     <section class="section" id="obiettivo">
       <p class="sec-num">05 — Obiettivo</p>
-      <h2>Togliere un minuto e mezzo.</h2>
-      <p class="dek">Due test chiudono il blocco di ${esc(String(plan.block_weeks))} settimane. Il quaderno serve ad arrivarci interi.</p>
+      <h2>Obiettivo</h2>
+      <p class="dek">Blocco di ${esc(String(plan.block_weeks))} settimane. Test 5 km e test 10 km.</p>
       <div class="goal-nums">
         <div>
           <p class="kicker">Primato 10 km</p>
@@ -905,8 +882,8 @@ function metodo(ctx, formula, speeds, zoneLegend) {
   return `
     <section class="section" id="metodo">
       <p class="sec-num">07 — Metodo e limiti</p>
-      <h2>Un solo atleta, modelli dichiarati.</h2>
-      <p class="dek">Niente di ciò che manca è stato riempito. Un null nel dataset resta un buco nel grafico.</p>
+      <h2>Metodo</h2>
+      <p class="dek">Un atleta. I buchi nei dati restano buchi.</p>
       <dl class="models">
         ${models.map(([name, body]) => `<div><dt>${esc(name)}</dt><dd>${esc(body)}</dd></div>`).join("")}
       </dl>
