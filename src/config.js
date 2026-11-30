@@ -14,6 +14,3 @@ export const TIMEZONE = "Europe/Rome";
 
 export const RESEARCH_QUESTION =
   "Le AI, attraverso strumenti indossabili, possono migliorare le mie performance e la mia salute?";
-
-export const EMERGENCY =
-  "In caso di dolore al petto, svenimento o palpitazioni chiama il 118.";

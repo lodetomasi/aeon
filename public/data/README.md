@@ -53,7 +53,7 @@ Baseline: le notti dei 60 giorni precedenti (Garmin + Oura; solo la fonte della 
 - **Temperatura (solo Oura)**: ATTENZIONE se ≥ +0,5 °C, o ≥ +0,3 °C per 2 giorni. ALLERTA se ≥ +1,0 °C.
 - **Combinato**: ALLERTA con 2 o più segnali. L'esito è il peggiore tra i controlli.
 
-Fino al 2026-11-29 l'esito è ricalcolato a posteriori con le stesse regole introdotte quel giorno. È un indicatore di recupero, **non una diagnosi medica**: con dolore al petto, fiato corto, svenimento o palpitazioni a riposo si chiama il 118.
+Fino al 2026-11-29 l'esito è ricalcolato a posteriori con le stesse regole introdotte quel giorno. È un indicatore di recupero, non una diagnosi medica.
 
 ## runs.json — una riga per corsa (dal 2025-05-01)
 | Campo | Unità | Significato |

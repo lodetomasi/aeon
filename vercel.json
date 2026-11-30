@@ -1,5 +1,8 @@
 {
   "framework": "vite",
+  "rewrites": [
+    { "source": "/giorno/:day", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/data/(.*)",

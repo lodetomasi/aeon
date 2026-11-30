@@ -47,6 +47,12 @@ export function shortDate(iso) {
   return `${d} ${MESI_B[m - 1]}`;
 }
 
+const WEEKDAY = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+
+export function weekdayShort(iso) {
+  return WEEKDAY[new Date(parseISO(iso)).getUTCDay()];
+}
+
 export function romeToday(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Rome",

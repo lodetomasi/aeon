@@ -2,15 +2,15 @@ import {
   ATHLETE_CITY,
   ATHLETE_NAME,
   CHART_FROM,
-  EMERGENCY,
   EXPERIMENT_START,
   SITE_NAME,
   RESEARCH_QUESTION,
 } from "./config.js";
-import { barChart, lineChart, resetCharts, schedule, stackChart, cssVar } from "./charts.js";
+import { barChart, lineChart, redrawCharts, resetCharts, schedule, stackChart, cssVar } from "./charts.js";
 import {
   EVENT_NAME,
   afterView,
+  addDays,
   clock,
   dayFacts,
   buildOutcome,
@@ -24,15 +24,18 @@ import {
   km,
   longDate,
   num,
+  pace,
   paceFromSpeed,
   pad3,
   parseFormula,
   plannedKm,
+  sessionLabel,
   shortDate,
   signed,
   sourceSpans,
   spanText,
   sumZones,
+  weekdayShort,
 } from "./lib.js";
 
 function statusClass(status) {
@@ -99,13 +102,8 @@ export function render(root, ctx) {
       <div class="frame bar">
         <a class="brand" href="#top">${esc(SITE_NAME)}</a>
         <nav class="topnav" aria-label="Sezioni">
-          <a href="#oggi">Oggi</a>
-          <a href="#recupero">Recupero</a>
-          <a href="#allenamento">Allenamento</a>
-          <a href="#efficienza">Efficienza</a>
-          <a href="#obiettivo">Obiettivo</a>
-          <a href="#registro">Registro</a>
-          <a href="#metodo">Metodo</a>
+          <a href="#diario">Diario</a>
+          <a href="#appendice">Appendice</a>
         </nav>
         <p class="now">${esc(giorno)}</p>
       </div>
@@ -113,21 +111,194 @@ export function render(root, ctx) {
     </header>
     <div class="frame shell" id="top">
       <div class="maincol">
-      ${hero(ctx, latest, giorno, pr10, plan, lag)}
-      <main>
-        ${oggi(ctx, entry, entryDay, latest)}
-        ${recupero(ctx, days, from, to, start, latest, hrvSpans, sleepBase)}
-        ${allenamento(ctx, days, weeks, from, to, start, latest, cap, planKm, novZones, expZones, zoneLegend)}
-        ${efficienza(ctx, runs, expRuns, from, to, start, formula, speeds)}
-        ${obiettivo(ctx, pr10, plan)}
-        ${registro(ctx)}
-        ${metodo(ctx, formula, speeds, zoneLegend)}
+      ${mast(pr10, plan, lag, ctx)}
+      <main id="diario">
+        ${logbook(ctx)}
+        <details class="appendix" id="appendice">
+          <summary>Appendice strumenti</summary>
+          <p class="dek">I grafici restano qui, fuori dal diario. Si aprono quando servono. Un giorno nuovo nel dataset compare sopra, da solo.</p>
+          ${recupero(ctx, days, from, to, start, latest, hrvSpans, sleepBase)}
+          ${allenamento(ctx, days, weeks, from, to, start, latest, cap, planKm, novZones, expZones, zoneLegend)}
+          ${efficienza(ctx, runs, expRuns, from, to, start, formula, speeds)}
+          ${obiettivo(ctx, pr10, plan)}
+          ${metodo(ctx, formula, speeds, zoneLegend)}
+        </details>
       </main>
       ${footer()}
       </div>
       <aside class="outcome-rail">${outcomePanel(outcome, esito, "rail")}</aside>
     </div>
   `;
+  wireLog(root);
+}
+
+function wireLog(root) {
+  const appendix = root.querySelector("#appendice");
+  appendix?.addEventListener("toggle", () => {
+    if (appendix.open) redrawCharts();
+  });
+  root.querySelectorAll('a[href="#appendice"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (appendix) appendix.open = true;
+    });
+  });
+  const openEntry = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  root.querySelectorAll("a[data-giorno]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const id = link.dataset.giorno;
+      history.pushState(null, "", `/giorno/${id.replace("giorno-", "")}`);
+      openEntry(id);
+    });
+  });
+  const fromPath = location.pathname.match(/\/giorno\/(\d+)/);
+  const fromHash = location.hash.match(/^#giorno-(\d+)$/);
+  const raw = fromPath?.[1] || fromHash?.[1];
+  if (raw) openEntry(`giorno-${pad3(Number(raw))}`);
+}
+
+function mast(pr10, plan, lag, ctx) {
+  return `
+    <section class="mast">
+      <div class="hero-kicker">
+        <p class="kicker">Diario di bordo · ${esc(ATHLETE_CITY)} · N = 1</p>
+        <svg class="regmark" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="1"></circle>
+          <path d="M14 0v5M14 23v5M0 14h5M23 14h5" stroke="currentColor" stroke-width="1"></path>
+          <circle cx="14" cy="14" r="2.1" fill="var(--coral)" stroke="none"></circle>
+        </svg>
+      </div>
+      <h1>${esc(SITE_NAME)}</h1>
+      <p class="question">${esc(RESEARCH_QUESTION)}</p>
+      <p class="identity">${esc(ATHLETE_NAME)}. Corsa. Primato sui 10 km ${esc(pr10?.time || "—")}, obiettivo ${esc(plan.goal.target_time)}. Dal ${esc(longDate(EXPERIMENT_START))}.</p>
+      ${lag > 0 ? `<p class="lag">I dati si fermano al ${esc(longDate(ctx.meta.data_as_of))}.</p>` : ""}
+    </section>
+  `;
+}
+
+function logbook(ctx) {
+  const pages = [];
+  for (let date = EXPERIMENT_START; date <= ctx.chartTo; date = addDays(date, 1)) {
+    const daily = ctx.byDate.get(date);
+    if (!daily) continue;
+    pages.push({
+      date,
+      n: dayIndex(date, EXPERIMENT_START),
+      daily,
+      note: ctx.journal.find((entry) => entry.date === date) || null,
+      runs: ctx.runs.filter((run) => run.date === date),
+    });
+  }
+  pages.reverse();
+  return pages.map((page) => logPage(ctx, page, page.date === ctx.chartTo)).join("");
+}
+
+function logPage(ctx, page, latest) {
+  const { date, n, daily, note, runs } = page;
+  const id = `giorno-${pad3(n)}`;
+  const status = note?.status || daily.anomaly_status || "—";
+  const when = `Giorno ${pad3(n)} · ${weekdayShort(date)} ${shortDate(date)} ${date.slice(0, 4)}`;
+  const title = note?.title || "Giorno senza nota.";
+  const observation = note?.note || "Il coach non ha ancora scritto.";
+  const decision = note?.decision || "Non ancora scritta.";
+  const esito = note?.esito || (latest ? "Si scrive al giorno successivo." : "Non ancora scritto.");
+  const hrv = ctx.daily
+    .filter((row) => row.date >= addDays(date, -13) && row.date <= date)
+    .map((row) => row.hrv_ms);
+  const paceBit = runs
+    .map((run) => {
+      const parts = [
+        sessionLabel(run.session_type),
+        `${km(run.distance_km)} km`,
+        `${pace(run.pace_s_per_km)}/km`,
+        `FC ${num(run.avg_hr, 0)}`,
+      ];
+      if (run.hr_vs_expected_bpm != null) parts.push(`al passo ${signed(run.hr_vs_expected_bpm, 1)}`);
+      return parts.join(" · ");
+    })
+    .join(" / ");
+  const paceAlert = runs.some((run) => run.hr_vs_expected_bpm != null && run.hr_vs_expected_bpm >= 5);
+  const ready = daily.oura_readiness != null ? num(daily.oura_readiness, 0) : "—";
+  const temp = daily.oura_temp_dev != null ? `${signed(daily.oura_temp_dev, 2)} °C` : "senza Oura";
+  return `
+    <article class="log" id="${id}">
+      <header class="log-head">
+        <a class="log-num" href="#${id}" data-giorno="${id}">${esc(pad3(n))}</a>
+        <div>
+          <p class="log-when"><a href="#${id}" data-giorno="${id}">${esc(when)}</a></p>
+          <h2>${esc(title)}</h2>
+        </div>
+        <p class="log-status ${statusClass(status)}">${esc(status)}</p>
+      </header>
+      <div class="inst" aria-label="Letture del giorno">
+        <div>
+          <p class="kicker">FC riposo</p>
+          <p class="v">${esc(daily.resting_hr == null ? "—" : num(daily.resting_hr, 0))}</p>
+          <p class="sub">bpm</p>
+        </div>
+        <div>
+          <p class="kicker">HRV</p>
+          <p class="v">${esc(daily.hrv_ms == null ? "—" : num(daily.hrv_ms, 0))}</p>
+          <p class="sub">${esc(daily.ln_rmssd == null ? "ms" : `ln ${num(daily.ln_rmssd, 2)}`)}</p>
+          ${sparkline(hrv, status !== "OK")}
+        </div>
+        <div>
+          <p class="kicker">Sonno</p>
+          <p class="v">${esc(hours(daily.sleep_h))}</p>
+          <p class="sub">${esc(daily.sleep_score == null ? "senza punteggio" : `punteggio ${num(daily.sleep_score, 0)}`)}</p>
+        </div>
+        <div>
+          <p class="kicker">Readiness</p>
+          <p class="v">${esc(ready)}</p>
+          <p class="sub">${esc(temp)}</p>
+        </div>
+        <div>
+          <p class="kicker">Carico</p>
+          <p class="v">${esc(num(daily.training_load, 0))}</p>
+          <p class="sub">TSB ${esc(signed(daily.tsb, 1))}</p>
+        </div>
+        <div class="inst-run">
+          <p class="kicker">Allenamento</p>
+          <p class="v ${paceAlert ? "alert" : ""}">${esc(paceBit || "riposo")}</p>
+        </div>
+      </div>
+      <p class="log-obs">${esc(observation)}</p>
+      <div class="log-split">
+        <div>
+          <p class="kicker">Decisione</p>
+          <p>${esc(decision)}</p>
+        </div>
+        <div>
+          <p class="kicker">Esito</p>
+          <p>${esc(esito)}</p>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function sparkline(values, alert) {
+  const present = values.filter((value) => value != null && Number.isFinite(Number(value)));
+  if (present.length < 2) return "";
+  const min = Math.min(...present);
+  const max = Math.max(...present);
+  const span = max - min || 1;
+  const w = 120;
+  const h = 28;
+  const lastIndex = Math.max(1, values.length - 1);
+  const coords = [];
+  values.forEach((value, index) => {
+    if (value == null || !Number.isFinite(Number(value))) return;
+    const x = (index / lastIndex) * (w - 4) + 2;
+    const y = h - 4 - ((Number(value) - min) / span) * (h - 8);
+    coords.push([x, y]);
+  });
+  const d = coords.map((point, index) => `${index ? "L" : "M"}${point[0].toFixed(1)} ${point[1].toFixed(1)}`).join(" ");
+  const last = coords.at(-1);
+  const dot = last
+    ? `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.1" fill="${alert ? "var(--coral)" : "currentColor"}"></circle>`
+    : "";
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.15"></path>${dot}</svg>`;
 }
 
 function outcomePanel(outcome, esito, variant) {
@@ -710,10 +881,7 @@ function metodo(ctx, formula, speeds, zoneLegend) {
         <p>Il pannello Esito ricalcola ogni caricamento: HRV e FC a riposo sono la media degli ultimi 7 giorni meno i 60 precedenti l’inizio; la FC al passo è lo scarto medio dal giorno 1 rispetto all’atteso; il CTL è il valore di oggi meno quello della vigilia. Il peggioramento è in corallo. Il VO2max del dispositivo non è nel dataset e resta non misurato.</p>
         <p>Nessuna coordinata, nessuna traccia, nessun luogo.</p>
       </div>
-      <div class="emergency-block">
-        <p>${esc(EMERGENCY)}</p>
-        <p class="quiet">Non è un parere medico.</p>
-      </div>
+      <p class="quiet medical">Non è un consiglio medico.</p>
     </section>
   `;
 }
@@ -723,8 +891,8 @@ function footer() {
   return `
     <footer class="footer">
       <p class="brand">${esc(SITE_NAME)}</p>
-      <p>Quaderno pubblico. Un aggiornamento quotidiano sostituisce i JSON in /data e aggiunge una riga a journal.json. Il codice non cambia.</p>
-      <p class="emergency-line">${esc(EMERGENCY)}</p>
+      <p>Diario di bordo. Un giorno nuovo in daily.json apre una pagina. La nota, la decisione e l’esito stanno in journal.json.</p>
+      <p class="quiet">Non è un consiglio medico.</p>
       <p class="data-links">
         ${files.map((f) => `<a href="/data/${f}">${esc(f)}</a>`).join("")}
       </p>

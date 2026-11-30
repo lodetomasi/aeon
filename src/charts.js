@@ -84,16 +84,18 @@ export function schedule(id, draw) {
   jobs.push({ id, draw });
 }
 
-export function bindCharts() {
-  const drawAll = () => {
-    for (const job of jobs) {
-      const node = document.getElementById(job.id);
-      if (node && node.clientWidth > 40) job.draw(node);
-    }
-  };
+export function redrawCharts() {
   for (const job of jobs) {
     const node = document.getElementById(job.id);
-    if (!node) continue;
+    if (node && node.clientWidth > 40) job.draw(node);
+  }
+}
+
+export function bindCharts() {
+  for (const job of jobs) {
+    const node = document.getElementById(job.id);
+    if (!node || node.dataset.chartBound) continue;
+    node.dataset.chartBound = "1";
     let last = -1;
     const ro = new ResizeObserver(() => {
       const w = node.clientWidth;
@@ -103,8 +105,8 @@ export function bindCharts() {
     });
     ro.observe(node);
   }
-  drawAll();
-  document.fonts?.ready.then(drawAll);
+  redrawCharts();
+  document.fonts?.ready.then(redrawCharts);
 }
 
 function xLabels(from, to, extra, width) {

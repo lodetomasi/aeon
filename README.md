@@ -48,7 +48,14 @@ Nessuna coordinata, nessuna traccia GPS, nessun luogo.
 
 Array di note. Campi obbligatori: `date`, `day`, `status` (`OK`, `ATTENZIONE`, `ALLERTA`), `title`, `note`, `decision`.
 
-Campo facoltativo: `outcome`, una frase di esito. Il pannello in alto a destra mostra l’`outcome` dell’ultima nota, se c’è. Altrimenti mostra il titolo.
+Campi facoltativi:
+
+- `outcome`: frase dell’esito complessivo. Il pannello in alto a destra mostra quella dell’ultima nota, se c’è. Altrimenti mostra il titolo.
+- `esito`: che cosa è successo dopo la decisione di quel giorno. Si riempie il giorno successivo. Se manca, la pagina dice che non è ancora scritto.
+
+Il diario è la homepage, dal più recente. Una riga nuova in `daily.json`, dentro le date dell’esperimento, apre da sola una pagina `Giorno N`. Nota, decisione ed esito arrivano da `journal.json`. L’indirizzo di una pagina è `/giorno/004` oppure `#giorno-004`.
+
+I grafici stanno nell’appendice, in fondo, chiusa.
 
 Il pannello ricalcola da solo, a ogni apertura:
 
