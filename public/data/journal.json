@@ -6,7 +6,13 @@
     "title": "Si parte con i 4×4′.",
     "note": "Prima pagina del quaderno. Seduta intervallata, 7,04 km, frequenza massima 187. La notte è pulita: FC a riposo 37, HRV 100, readiness 89.",
     "decision": "Qualità confermata. Questa è la seduta uno.",
-    "esito": "Il 28, allo stesso passo, la FC è a +12,6 bpm sull’atteso e il disaccoppiamento sale al 13,1%. La seduta di qualità si paga il giorno dopo."
+    "esito": "Il 28, allo stesso passo, la FC è a +12,6 bpm sull’atteso e il disaccoppiamento sale al 13,1%. La seduta di qualità si paga il giorno dopo.",
+    "consiglio": {
+      "per": "2026-11-28",
+      "cosa": "Domani: corsa facile, 6–8 km, FC 125–142.",
+      "target": "6–8 km. Zona facile, FC 125–142. Nessuna intensità.",
+      "perche": "I 4×4′ di oggi hanno toccato FC 187. Stamattina il TSB era +22,8 e l’ACWR 1,10, in zona: c’è margine, ma la qualità va assorbita. La notte è pulita, FC a riposo 37 e HRV 100 (ln 4,61)."
+    }
   },
   {
     "date": "2026-11-28",
@@ -15,7 +21,13 @@
     "title": "Il cuore costa dodici battiti in più.",
     "note": "Stesso passo, FC a +12,6 bpm sull’atteso. Disaccoppiamento 13,1% su 7,61 km che rientravano nei criteri del facile. Sopra le soglie di allerta: +8 bpm e 10%.",
     "decision": "Giornata facile. Nessuna intensità finché lo scarto non rientra.",
-    "esito": "Il 29 si corre facile: scarto −2,9 bpm, disaccoppiamento 6,3%. L’HRV scende a 79 ms. Il 30 rientra: HRV 90, FC a riposo 39, sonno 93."
+    "esito": "Il 29 si corre facile: scarto −2,9 bpm, disaccoppiamento 6,3%. L’HRV scende a 79 ms. Il 30 rientra: HRV 90, FC a riposo 39, sonno 93.",
+    "consiglio": {
+      "per": "2026-11-29",
+      "cosa": "Domani: niente intensità. Facile corto, oppure riposo.",
+      "target": "Se si corre: sotto gli 8 km, FC sotto 143. Meglio il riposo.",
+      "perche": "Allo stesso passo la FC è a +12,6 bpm sull’atteso e il disaccoppiamento è 13,1%, sopra le soglie di allerta. FC a riposo 38 e HRV 98 tengono, TSB +7,6 e ACWR 1,24 non gridano sovraccarico, ma il costo di oggi chiude l’intensità."
+    }
   },
   {
     "date": "2026-11-29",
@@ -24,7 +36,13 @@
     "title": "HRV sotto la banda personale.",
     "note": "lnRMSSD 4,37, sotto la banda dei 60 giorni. Readiness 73. Il rilevatore segna l’HRV: FC a riposo 40, temperatura nella norma.",
     "decision": "Niente intensità.",
-    "esito": "Il mattino dopo l’HRV è a 90 ms, la FC a riposo a 39, readiness 84, sonno 93. Il rilevatore torna OK."
+    "esito": "Il mattino dopo l’HRV è a 90 ms, la FC a riposo a 39, readiness 84, sonno 93. Il rilevatore torna OK.",
+    "consiglio": {
+      "per": "2026-11-30",
+      "cosa": "Domani: riposo. Nessuna corsa.",
+      "target": "Zero km. Niente palestra pesante.",
+      "perche": "lnRMSSD 4,37 è sotto la banda dei 60 giorni: HRV 79 ms, readiness 73, FC a riposo salita a 40. Il TSB è +1,1 e l’ACWR 1,26, al bordo alto. Lo scarto di FC di oggi è rientrato (−2,9 bpm), ma la notte chiede stop."
+    }
   },
   {
     "date": "2026-11-30",
@@ -33,6 +51,17 @@
     "title": "Numeri buoni. Si riposa lo stesso.",
     "note": "FC a riposo 39, HRV 90, readiness 84, sonno 93. Il rilevatore è OK. Il vincolo di oggi è di vita, non di fisiologia.",
     "decision": "Riposo. Settimana ripianificata a circa 36 km.",
-    "outcome": "HRV e FC a riposo sono meglio della baseline. Allo stesso passo il cuore costa ancora di più. Il CTL è salito di poco. Oggi si riposa."
+    "outcome": "HRV e FC a riposo sono meglio della baseline. Allo stesso passo il cuore costa ancora di più. Il CTL è salito di poco. Oggi si riposa.",
+    "consiglio": {
+      "per": "2026-12-01",
+      "cosa": "Domani: palestra, due serie agli stessi carichi. Nessuna corsa.",
+      "target": "2 serie, carichi invariati. Zero km.",
+      "perche": "Stamattina FC a riposo 39, HRV 90 (ln 4,50, in banda), readiness 84, sonno 93: il rilevatore è OK. Il TSB è −1,9 e l’ACWR 1,01, quindi non c’è fretta di correre. Lo scarto di FC dal giorno 1 resta sopra l’atteso: la qualità si rimanda.",
+      "poi": [
+        "Mercoledì 2 dicembre: corsa facile 6–8 km, FC 125–142.",
+        "Venerdì 4 dicembre: 5×3′ solo se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40′ facili con allunghi.",
+        "Domenica 6 dicembre: 12 km, gli ultimi 3 a FC 150–157."
+      ]
+    }
   }
 ]

@@ -96,6 +96,7 @@ export function render(root, ctx) {
   document.title = dayNumber >= 1 ? `${SITE_NAME} · ${giorno}` : SITE_NAME;
   const outcome = buildOutcome(ctx, start);
   const esito = dayNumber >= 1 ? `Esito al Giorno ${pad3(dayNumber)}` : "Esito";
+  const consiglio = latestConsiglio(ctx);
 
   root.innerHTML = `
     <header class="topbar">
@@ -107,12 +108,13 @@ export function render(root, ctx) {
         </nav>
         <p class="now">${esc(giorno)}</p>
       </div>
-      <div class="frame outcome-strip">${outcomePanel(outcome, esito, "strip")}</div>
+      <div class="frame outcome-strip">${outcomePanel(outcome, esito, "strip", consiglio)}</div>
     </header>
     <div class="frame shell" id="top">
       <div class="maincol">
       ${mast(pr10, plan, lag, ctx)}
       <main id="diario">
+        ${consiglio ? `<section class="advice advice-home" aria-label="Consiglio dell'AI per il prossimo giorno">${adviceBody(consiglio, true)}</section>` : ""}
         ${logbook(ctx)}
         <details class="appendix" id="appendice">
           <summary>Appendice strumenti</summary>
@@ -126,7 +128,7 @@ export function render(root, ctx) {
       </main>
       ${footer()}
       </div>
-      <aside class="outcome-rail">${outcomePanel(outcome, esito, "rail")}</aside>
+      <aside class="outcome-rail">${outcomePanel(outcome, esito, "rail", consiglio)}</aside>
     </div>
   `;
   wireLog(root);
@@ -230,6 +232,7 @@ function logPage(ctx, page, latest) {
         </div>
         <p class="log-status ${statusClass(status)}">${esc(status)}</p>
       </header>
+      ${adviceBlock(note?.consiglio)}
       <div class="inst" aria-label="Letture del giorno">
         <div>
           <p class="kicker">FC riposo</p>
@@ -301,7 +304,39 @@ function sparkline(values, alert) {
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.15"></path>${dot}</svg>`;
 }
 
-function outcomePanel(outcome, esito, variant) {
+function latestConsiglio(ctx) {
+  for (let i = ctx.journal.length - 1; i >= 0; i -= 1) {
+    const item = ctx.journal[i].consiglio;
+    if (item?.cosa) return item;
+  }
+  return null;
+}
+
+function adviceBody(consiglio, home) {
+  const when = consiglio.per ? longDate(consiglio.per) : "";
+  const poi = Array.isArray(consiglio.poi) ? consiglio.poi : [];
+  return `
+    <p class="kicker">Consiglio dell’AI${when ? ` · per il ${esc(when)}` : ""}</p>
+    <p class="${home ? "advice-cosa advice-cosa-home" : "advice-cosa"}">${esc(consiglio.cosa || "Non ancora scritto.")}</p>
+    ${consiglio.target ? `<p class="advice-target">${esc(consiglio.target)}</p>` : ""}
+    ${poi.length ? `<ul class="advice-poi">${poi.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
+    ${consiglio.perche ? `<p class="advice-why">${esc(consiglio.perche)}</p>` : ""}
+  `;
+}
+
+function adviceBlock(consiglio) {
+  if (!consiglio) {
+    return `
+      <div class="advice">
+        <p class="kicker">Consiglio dell’AI</p>
+        <p class="advice-cosa">Non ancora scritto.</p>
+      </div>
+    `;
+  }
+  return `<div class="advice">${adviceBody(consiglio, false)}</div>`;
+}
+
+function outcomePanel(outcome, esito, variant, consiglio) {
   const rows = outcome.rows.map((row) => {
     const mark = row.bad ? "alert" : "";
     if (variant === "strip") {
@@ -321,6 +356,7 @@ function outcomePanel(outcome, esito, variant) {
           <p class="outcome-status ${statusClass(outcome.status)}">${esc(outcome.status)}</p>
         </div>
         <p class="outcome-line">${esc(outcome.line)}</p>
+        ${consiglio?.cosa ? `<p class="advice-strip"><span class="kicker">Consiglio dell’AI</span> ${esc(consiglio.cosa)}</p>` : ""}
         <div class="delta-row">${rows}</div>
       </div>
     `;
@@ -330,6 +366,7 @@ function outcomePanel(outcome, esito, variant) {
       <p class="kicker">${esc(esito)}</p>
       <p class="outcome-status ${statusClass(outcome.status)}">${esc(outcome.status)}</p>
       <p class="outcome-line">${esc(outcome.line)}</p>
+      ${consiglio?.cosa ? `<div class="outcome-advice"><p class="kicker">Consiglio dell’AI</p><p class="outcome-advice-cosa">${esc(consiglio.cosa)}</p>${consiglio.target ? `<p class="outcome-advice-target">${esc(consiglio.target)}</p>` : ""}</div>` : ""}
       <p class="kicker outcome-since">Dal giorno 1</p>
       <ul class="deltas">${rows}</ul>
       <p class="outcome-foot">HRV e FC a riposo: 7 giorni contro i 60 precedenti. FC al passo: scarto medio dal giorno 1. CTL: contro la vigilia.</p>

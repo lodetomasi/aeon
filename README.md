@@ -52,6 +52,7 @@ Campi facoltativi:
 
 - `outcome`: frase dell’esito complessivo. Il pannello in alto a destra mostra quella dell’ultima nota, se c’è. Altrimenti mostra il titolo.
 - `esito`: che cosa è successo dopo la decisione di quel giorno. Si riempie il giorno successivo. Se manca, la pagina dice che non è ancora scritto.
+- `consiglio`: il consiglio dell’AI per il giorno dopo. Oggetto `{ per, cosa, target, perche }`. `per` è la data del giorno consigliato. `poi`, se c’è, è l’elenco dei giorni successivi della settimana. Il consiglio dell’ultima nota sta in cima al diario e nel pannello.
 
 Il diario è la homepage, dal più recente. Una riga nuova in `daily.json`, dentro le date dell’esperimento, apre da sola una pagina `Giorno N`. Nota, decisione ed esito arrivano da `journal.json`. L’indirizzo di una pagina è `/giorno/004` oppure `#giorno-004`.
 
