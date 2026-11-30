@@ -58,16 +58,6 @@
    "last": "2026-11-30",
    "days": 6
   },
-  "whoop_recovery": {
-   "first": "2026-06-18",
-   "last": "2026-11-24",
-   "days": 65
-  },
-  "whoop_strain": {
-   "first": "2026-06-07",
-   "last": "2026-11-24",
-   "days": 72
-  },
   "ctl": {
    "first": "2025-05-01",
    "last": "2026-11-30",
@@ -96,18 +86,15 @@
  "source_counts": {
   "resting_hr": {
    "garmin": 520,
-   "oura": 6,
-   "whoop": 27
+   "oura": 6
   },
   "hrv_ms": {
    "garmin": 519,
-   "oura": 6,
-   "whoop": 27
+   "oura": 6
   },
   "sleep_h": {
    "garmin": 520,
-   "oura": 6,
-   "whoop": 27
+   "oura": 6
   },
   "sleep_score": {
    "garmin": 520,

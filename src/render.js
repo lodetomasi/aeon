@@ -223,7 +223,7 @@ function protocol(ctx, outcome, giorno, elapsed, plan) {
         </div>
         <div>
           <dt>Disegno</dt>
-          <dd>N = 1. Baseline: 1–26 novembre 2026. Intervento: dal 27 novembre 2026. Dispositivi: Garmin, Oura, WHOOP.</dd>
+          <dd>N = 1. Baseline: 1–26 novembre 2026. Intervento: dal 27 novembre 2026. Dispositivi: Garmin e Oura.</dd>
         </div>
         <div>
           <dt>Esiti primari</dt>
@@ -253,7 +253,7 @@ function findingsBlock(findings) {
 
 function loopBlock() {
   const steps = [
-    ["Dati", "Garmin, Oura, WHOOP"],
+    ["Dati", "Garmin, Oura"],
     ["Analisi", "CTL, ATL, TSB, HRV e SWC, FC al passo"],
     ["Decisione", "Prescrizione per il giorno dopo"],
     ["Eseguito", "Quello che risulta nel dataset"],
@@ -261,6 +261,7 @@ function loopBlock() {
   ];
   return `
     <section class="doc" id="ciclo">
+      <figure class="section-slot" id="img-allena" aria-label="Immagine, come l’AI allena"></figure>
       <h2>Come l’AI <em>allena</em></h2>
       <p class="dek">Il ciclo torna ai dati del mattino dopo.</p>
       <ol class="loop">
@@ -697,9 +698,10 @@ function recupero(ctx, days, from, to, start, latest, hrvSpans, sleepBase) {
 
   return `
     <section class="section" id="recupero">
+      <figure class="section-slot" id="img-sonno" aria-label="Immagine, sonno e HRV"></figure>
       <p class="sec-num">02 — Recupero</p>
       <h2>Recupero</h2>
-      <p class="dek">HRV in lnRMSSD, banda sui 60 giorni precedenti. Dal 27 novembre la linea è nera. Prima è la baseline, in grigio.</p>
+      <p class="dek">HRV in lnRMSSD, banda sui 60 giorni precedenti. Dal 27 novembre la linea è chiara. Prima è la baseline, in grigio.</p>
       ${fig("c-hrv", "HRV notturna", "lnRMSSD e banda personale", hrvNote)}
       <div class="grid-2">
         ${fig("c-rhr", "FC a riposo", "Contro la baseline", rhrNote, "short")}
@@ -707,7 +709,7 @@ function recupero(ctx, days, from, to, start, latest, hrvSpans, sleepBase) {
       </div>
       <div class="grid-2">
         ${fig("c-sleep", "Sonno", "Ore, profondo, REM", lastSleep ? `${shortDate(lastSleep.date)}: ${hours(lastSleep.sleep_h)} totali, profondo ${hours(lastSleep.deep_h)}, REM ${hours(lastSleep.rem_h)}. Linea piena: totale. Sottile: profondo. Tratteggio: REM.` : "", "short")}
-        ${fig("c-score", "Punteggio", "Sonno, 0–100", sleepBase == null ? "Mancano le notti per una baseline." : `Tratteggio: media dei 60 giorni prima del 27 novembre, ${num(sleepBase, 0)}. I buchi sono notti senza punteggio (WHOOP non ne ha uno).`, "short")}
+        ${fig("c-score", "Punteggio", "Sonno, 0–100", sleepBase == null ? "Mancano le notti per una baseline." : `Tratteggio: media dei 60 giorni prima del 27 novembre, ${num(sleepBase, 0)}. I buchi sono notti senza punteggio.`, "short")}
       </div>
     </section>
   `;
@@ -791,7 +793,7 @@ function allenamento(ctx, days, weeks, from, to, start, latest, cap, planKm, nov
       <h2>Carico</h2>
       <p class="dek">CTL a 42 giorni, ATL a 7. TSB è il cronico meno l’acuto di ieri. Tetto ${esc(String(cap))} km a settimana.</p>
       <p class="lead">Al ${esc(longDate(latest.date))} il cronico è ${esc(num(latest.ctl, 1))}, l’acuto ${esc(num(latest.atl, 1))}, la forma ${esc(signed(latest.tsb, 1))}. L’ACWR è ${esc(num(latest.acwr, 2))}.</p>
-      ${fig("c-ctl", "Banister", "CTL in nero, ATL tratteggiato", "Unità arbitrarie del training load. Il valore del 1 novembre contiene già lo storico: la curva non parte da zero.")}
+      ${fig("c-ctl", "Banister", "CTL in linea piena, ATL tratteggiato", "Unità arbitrarie del training load. Il valore del 1 novembre contiene già lo storico: la curva non parte da zero.")}
       <div class="grid-2">
         ${fig("c-tsb", "Forma", "TSB", "Sopra zero si arriva più freschi di quanto si sia abituati. Sotto zero, il contrario.", "short")}
         ${fig("c-acwr", "ACWR", "Acuto su cronico", "Fascia sicura 0,8–1,3 (Williams 2017, EWMA 7/28). Fuori fascia la linea diventa corallo.", "short")}
@@ -887,6 +889,7 @@ function efficienza(ctx, runs, expRuns, from, to, start, formula, speeds) {
   }
   return `
     <section class="section" id="efficienza">
+      <figure class="section-slot" id="img-corsa" aria-label="Immagine, corsa"></figure>
       <p class="sec-num">04 — Efficienza aerobica</p>
       <h2>Efficienza</h2>
       <p class="dek">${esc(formula)}. Sopra zero il cuore costa di più del solito. Vale tra ${esc(num(speeds[0], 2))} e ${esc(num(speeds[1], 2))} m/s (${esc(paceHi)}–${esc(paceLo)}/km).</p>
@@ -1058,7 +1061,7 @@ function metodo(ctx, formula, speeds, zoneLegend) {
       <div class="limits">
         <p>L’inizio scritto in milestones.json è il ${esc(longDate(ctx.milestones.experiment.start_date))}. Questo quaderno parte il ${esc(longDate(EXPERIMENT_START))}, giorno della prima seduta. È una scelta di configurazione, non un dato del file.</p>
         <p>I grafici mostrano dal ${esc(longDate(CHART_FROM))}. Lo storico dal ${esc(longDate(ctx.meta.range.start))} serve a seminare CTL, ATL e le bande a 60 giorni, e non viene disegnato.</p>
-        <p>Dispositivi: Garmin, orologio, da maggio 2025. WHOOP dal 7 giugno al 24 novembre 2026. Oura dal 25 novembre 2026. Cambiare strumento sposta un po’ HRV e FC a riposo: i livelli si confrontano dentro la stessa fonte. Dal 17 novembre 2026 l’orologio non è indossato di notte.</p>
+        <p>Dispositivi: Garmin, orologio, da maggio 2025. Oura dal 25 novembre 2026. Cambiare strumento sposta un po’ HRV e FC a riposo: i livelli si confrontano dentro la stessa fonte. Dal 17 novembre 2026 l’orologio non è indossato di notte.</p>
         <p>La baseline Oura è provvisoria finché non ci sono circa 14 notti. Le notti del 26 e del 27 novembre 2026 sono quasi identiche e potrebbero essere un duplicato. Non c’è ECG, né intervalli RR: l’HRV è il riassunto notturno del dispositivo. Il peso è quasi assente. CTL e ATL possono differire di ±0,1 da una dashboard del produttore.</p>
         <p>Il pannello Esito ricalcola ogni caricamento: HRV e FC a riposo sono la media degli ultimi 7 giorni meno i 60 precedenti l’inizio; la FC al passo è lo scarto medio dal giorno 1 rispetto all’atteso; il CTL è il valore di oggi meno quello della vigilia. Il peggioramento è in corallo. Il VO2max del dispositivo non è nel dataset e resta non misurato.</p>
         <p>Nessuna coordinata, nessuna traccia, nessun luogo.</p>

@@ -11,7 +11,7 @@ const SESSION = {
   unlabelled: "non etichettata",
 };
 
-export const SOURCE_NAME = { garmin: "Garmin", oura: "Oura", whoop: "WHOOP" };
+export const SOURCE_NAME = { garmin: "Garmin", oura: "Oura" };
 
 export const EVENT_NAME = {
   "5k": "5 km",
@@ -164,10 +164,7 @@ function bandAt(daily, index, key, sourceKey) {
     used = same;
     basis = "stessa fonte";
   } else {
-    const mix = prior.filter((d) => {
-      const s = d.source?.[sourceKey];
-      return s === "garmin" || s === "oura";
-    });
+    const mix = prior.filter((d) => SOURCE_NAME[d.source?.[sourceKey]]);
     if (mix.length >= 14) {
       used = mix;
       basis = "Garmin + Oura";
@@ -201,8 +198,20 @@ function meanWindow(daily, index, key, days, minN) {
   return vals.reduce((a, b) => a + b, 0) / vals.length;
 }
 
+function dropWhoop(day) {
+  const source = day.source;
+  if (!source || !Object.values(source).includes("whoop")) return day;
+  const next = { ...day, source: { ...source } };
+  for (const [key, src] of Object.entries(source)) {
+    if (src !== "whoop") continue;
+    if (key in next) next[key] = null;
+    next.source[key] = null;
+  }
+  return next;
+}
+
 export function buildCtx(raw, today) {
-  const daily = [...raw.daily].sort((a, b) => (a.date < b.date ? -1 : 1));
+  const daily = [...raw.daily].map(dropWhoop).sort((a, b) => (a.date < b.date ? -1 : 1));
   const runs = [...raw.runs].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.run_id < b.run_id ? -1 : 1));
   const weekly = [...raw.weekly].sort((a, b) => (a.week_start < b.week_start ? -1 : 1));
   const journal = [...raw.journal].sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -247,7 +256,7 @@ export function sourceSpans(daily, from, to, metric) {
   for (const d of daily) {
     if (d.date < from || d.date > to) continue;
     const s = d.source?.[metric];
-    if (!s) continue;
+    if (!s || s === "whoop" || !SOURCE_NAME[s]) continue;
     const last = spans[spans.length - 1];
     if (last && last.source === s) last.to = d.date;
     else spans.push({ source: s, from: d.date, to: d.date });

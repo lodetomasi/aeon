@@ -251,6 +251,26 @@ h1 em, h2 em {
   top: 16vh;
 }
 .hero-copy h1 { margin-top: 0; }
+.section-slot {
+  position: relative;
+  width: 100vw;
+  margin: 0 0 36px calc(50% - 50vw);
+  min-height: 38vh;
+  background: #050607;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section-slot::before,
+.section-slot::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--point);
+  border-style: solid;
+}
+.section-slot::before { top: 12px; left: 16px; border-width: 1px 0 0 1px; }
+.section-slot::after { right: 16px; bottom: 12px; border-width: 0 1px 1px 0; }
 .hero-photo figcaption {
   position: absolute;
   z-index: 2;
