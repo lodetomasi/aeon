@@ -400,7 +400,7 @@ function outcomeTone(delta, worseWhen, band) {
   return worse ? "bad" : "good";
 }
 
-/** Deltas the outcome panel shows. Recomputed from the JSON on every load. */
+/** Two primary outcomes, recomputed from the JSON on every load. */
 export function buildOutcome(ctx, start) {
   const end = ctx.chartTo;
   const baseEnd = addDays(start, -1);
@@ -411,64 +411,27 @@ export function buildOutcome(ctx, start) {
   const status = note && note.date === end
     ? note.status
     : (morning?.anomaly_status || note?.status || "—");
-  const line = note?.outcome || note?.title || "Nessuna nota del coach.";
-  const specs = [
-    {
-      label: "HRV 7 giorni",
-      delta: diffOrNull(meanBetween(ctx.daily, weekStart, end, "hrv_ms"), meanBetween(ctx.daily, baseStart, baseEnd, "hrv_ms")),
-      unit: "ms",
-      digits: 1,
-      worseWhen: "down",
-      band: 2,
-      words: { bad: "in calo", good: "in crescita", flat: "stabile", na: "non misurato" },
-    },
-    {
-      label: "FC riposo 7 giorni",
-      delta: diffOrNull(meanBetween(ctx.daily, weekStart, end, "resting_hr"), meanBetween(ctx.daily, baseStart, baseEnd, "resting_hr")),
-      unit: "bpm",
-      digits: 1,
-      worseWhen: "up",
-      band: 0.6,
-      words: { bad: "più alta", good: "più bassa", flat: "stabile", na: "non misurato" },
-    },
-    {
-      label: "FC al passo",
-      delta: meanBetween(ctx.runs, start, end, "hr_vs_expected_bpm"),
-      unit: "bpm",
-      digits: 1,
-      worseWhen: "up",
-      band: 1,
-      words: { bad: "sopra l’atteso", good: "sotto l’atteso", flat: "in linea", na: "non misurato" },
-    },
-    {
-      label: "CTL",
-      delta: diffOrNull(morning?.ctl ?? null, ctx.byDate.get(baseEnd)?.ctl ?? null),
-      unit: "",
-      digits: 1,
-      worseWhen: "down",
-      band: 1,
-      words: { bad: "in calo", good: "in crescita", flat: "stabile", na: "non misurato" },
-    },
-    {
-      label: "VO2max",
-      delta: null,
-      unit: "",
-      digits: 0,
-      worseWhen: "down",
-      band: 1,
-      words: { bad: "in calo", good: "in crescita", flat: "stabile", na: "non misurato" },
-    },
-  ];
-  const rows = specs.map((spec) => {
-    const tone = outcomeTone(spec.delta, spec.worseWhen, spec.band);
-    return {
-      label: spec.label,
-      value: spec.delta == null ? "n.d." : `${signed(spec.delta, spec.digits)}${spec.unit ? ` ${spec.unit}` : ""}`,
-      word: spec.words[tone],
-      bad: tone === "bad",
-    };
-  });
-  return { status, line, rows };
+  const ln7 = meanBetween(ctx.daily, weekStart, end, "ln_rmssd");
+  const lnBase = meanBetween(ctx.daily, baseStart, baseEnd, "ln_rmssd");
+  const lnDelta = diffOrNull(ln7, lnBase);
+  const pace = meanBetween(ctx.runs, start, end, "hr_vs_expected_bpm");
+  const paceWord = pace == null ? "non misurato" : Math.abs(pace) < 1 ? "in linea con l’atteso" : pace > 0 ? "sopra l’atteso" : "sotto l’atteso";
+  const lnWord = lnDelta == null ? "non misurato" : Math.abs(lnDelta) < 0.05 ? "vicino alla baseline" : lnDelta < 0 ? "sotto la baseline" : "sopra la baseline";
+  const sentence = [
+    pace == null ? "Efficienza non misurata." : `Efficienza: FC al passo ${signed(pace, 1)} bpm, ${paceWord}.`,
+    lnDelta == null ? "Recupero non misurato." : `Recupero: lnRMSSD a 7 giorni ${num(ln7, 2)}, ${signed(lnDelta, 2)} rispetto alla baseline, ${lnWord}.`,
+  ].join(" ");
+  return {
+    status,
+    sentence,
+    pace,
+    paceWord,
+    ln7,
+    lnDelta,
+    lnWord,
+    lnSeries: ctx.daily.filter((row) => row.date >= "2026-11-01" && row.date <= end).map((row) => row.ln_rmssd),
+    paceSeries: ctx.runs.filter((row) => row.date >= start && row.date <= end && row.hr_vs_expected_bpm != null).map((row) => row.hr_vs_expected_bpm),
+  };
 }
 
 function diffOrNull(now, base) {

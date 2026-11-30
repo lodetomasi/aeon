@@ -3,64 +3,64 @@
     "date": "2026-11-27",
     "day": 1,
     "status": "OK",
-    "title": "Si parte con i 4×4′.",
-    "note": "Prima pagina del quaderno. Seduta intervallata, 7,04 km, frequenza massima 187. La notte è pulita: FC a riposo 37, HRV 100, readiness 89.",
-    "decision": "Qualità confermata. Questa è la seduta uno.",
+    "title": "Seduta intervallata.",
+    "note": "Seduta di qualità completata. FC massima 187 bpm. I parametri notturni non indicano un deficit di recupero.",
+    "decision": "Confermata la seduta di qualità.",
     "esito": "Il 28, allo stesso passo, la FC è a +12,6 bpm sull’atteso e il disaccoppiamento sale al 13,1%. La seduta di qualità si paga il giorno dopo.",
     "consiglio": {
       "per": "2026-11-28",
-      "cosa": "Domani: corsa facile, 6–8 km, FC 125–142.",
-      "target": "6–8 km. Zona facile, FC 125–142. Nessuna intensità.",
-      "perche": "I 4×4′ di oggi hanno toccato FC 187. Stamattina il TSB era +22,8 e l’ACWR 1,10, in zona: c’è margine, ma la qualità va assorbita. La notte è pulita, FC a riposo 37 e HRV 100 (ln 4,61)."
+      "cosa": "Domani: corsa facile.",
+      "target": "6–8 km. FC 125–142 bpm. Nessuna intensità.",
+      "perche": "FC massima odierna 187 bpm. TSB +22,8. ACWR 1,10. FC a riposo 37 bpm. HRV 100 ms (ln 4,61). Dopo una seduta di qualità il giorno successivo resta facile."
     }
   },
   {
     "date": "2026-11-28",
     "day": 2,
     "status": "ALLERTA",
-    "title": "Il cuore costa dodici battiti in più.",
-    "note": "Stesso passo, FC a +12,6 bpm sull’atteso. Disaccoppiamento 13,1% su 7,61 km che rientravano nei criteri del facile. Sopra le soglie di allerta: +8 bpm e 10%.",
+    "title": "FC al passo sopra la soglia.",
+    "note": "FC al passo e disaccoppiamento superano le soglie usate per una corsa facile. Il recupero notturno non è ancora ridotto.",
     "decision": "Giornata facile. Nessuna intensità finché lo scarto non rientra.",
     "esito": "Il 29 si corre facile: scarto −2,9 bpm, disaccoppiamento 6,3%. L’HRV scende a 79 ms. Il 30 rientra: HRV 90, FC a riposo 39, sonno 93.",
     "consiglio": {
       "per": "2026-11-29",
-      "cosa": "Domani: niente intensità. Facile corto, oppure riposo.",
-      "target": "Se si corre: sotto gli 8 km, FC sotto 143. Meglio il riposo.",
-      "perche": "Allo stesso passo la FC è a +12,6 bpm sull’atteso e il disaccoppiamento è 13,1%, sopra le soglie di allerta. FC a riposo 38 e HRV 98 tengono, TSB +7,6 e ACWR 1,24 non gridano sovraccarico, ma il costo di oggi chiude l’intensità."
+      "cosa": "Domani: nessuna intensità.",
+      "target": "Corsa facile sotto 8 km, FC inferiore a 143 bpm, oppure riposo.",
+      "perche": "FC al passo +12,6 bpm. Disaccoppiamento 13,1%. FC a riposo 38 bpm. HRV 98 ms. TSB +7,6. ACWR 1,24."
     }
   },
   {
     "date": "2026-11-29",
     "day": 3,
     "status": "ATTENZIONE",
-    "title": "HRV sotto la banda personale.",
-    "note": "lnRMSSD 4,37, sotto la banda dei 60 giorni. Readiness 73. Il rilevatore segna l’HRV: FC a riposo 40, temperatura nella norma.",
+    "title": "HRV sotto la banda.",
+    "note": "lnRMSSD sotto la banda a 60 giorni. Un solo segnale, l’HRV. FC al passo rientrata.",
     "decision": "Niente intensità.",
     "esito": "Il mattino dopo l’HRV è a 90 ms, la FC a riposo a 39, readiness 84, sonno 93. Il rilevatore torna OK.",
     "consiglio": {
       "per": "2026-11-30",
-      "cosa": "Domani: riposo. Nessuna corsa.",
-      "target": "Zero km. Niente palestra pesante.",
-      "perche": "lnRMSSD 4,37 è sotto la banda dei 60 giorni: HRV 79 ms, readiness 73, FC a riposo salita a 40. Il TSB è +1,1 e l’ACWR 1,26, al bordo alto. Lo scarto di FC di oggi è rientrato (−2,9 bpm), ma la notte chiede stop."
+      "cosa": "Domani: riposo.",
+      "target": "Nessuna corsa.",
+      "perche": "lnRMSSD 4,37, sotto la banda a 60 giorni. HRV 79 ms. FC a riposo 40 bpm. TSB +1,1. ACWR 1,26. FC al passo −2,9 bpm."
     }
   },
   {
     "date": "2026-11-30",
     "day": 4,
     "status": "OK",
-    "title": "Numeri buoni. Si riposa lo stesso.",
-    "note": "FC a riposo 39, HRV 90, readiness 84, sonno 93. Il rilevatore è OK. Il vincolo di oggi è di vita, non di fisiologia.",
-    "decision": "Riposo. Settimana ripianificata a circa 36 km.",
-    "outcome": "HRV e FC a riposo sono meglio della baseline. Allo stesso passo il cuore costa ancora di più. Il CTL è salito di poco. Oggi si riposa.",
+    "title": "Parametri notturni nella norma.",
+    "note": "FC a riposo, HRV e sonno sono nella norma. Il riposo di oggi non dipende da un segnale di allerta.",
+    "decision": "Riposo. Settimana prevista intorno a 36 km.",
+    "outcome": "Efficienza sotto l’atteso. Recupero vicino alla baseline.",
     "consiglio": {
       "per": "2026-12-01",
-      "cosa": "Domani: palestra, due serie agli stessi carichi. Nessuna corsa.",
-      "target": "2 serie, carichi invariati. Zero km.",
-      "perche": "Stamattina FC a riposo 39, HRV 90 (ln 4,50, in banda), readiness 84, sonno 93: il rilevatore è OK. Il TSB è −1,9 e l’ACWR 1,01, quindi non c’è fretta di correre. Lo scarto di FC dal giorno 1 resta sopra l’atteso: la qualità si rimanda.",
+      "cosa": "Domani: nessuna corsa.",
+      "target": "Allenamento di forza, stesso volume della seduta precedente.",
+      "perche": "FC a riposo 39 bpm. HRV 90 ms (ln 4,50, in banda). Sonno 8 h 29, punteggio 93. TSB −1,9. ACWR 1,01. La FC al passo media dal giorno 1 resta sopra l’atteso.",
       "poi": [
-        "Mercoledì 2 dicembre: corsa facile 6–8 km, FC 125–142.",
-        "Venerdì 4 dicembre: 5×3′ solo se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40′ facili con allunghi.",
-        "Domenica 6 dicembre: 12 km, gli ultimi 3 a FC 150–157."
+        "2 dicembre: corsa facile, 6–8 km, FC 125–142 bpm.",
+        "4 dicembre: 5×3 min solo se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.",
+        "6 dicembre: 12 km. Ultimi 3 km a FC 150–157 bpm."
       ]
     }
   }

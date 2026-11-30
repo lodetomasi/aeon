@@ -88,6 +88,13 @@ h1 {
   letter-spacing: -0.02em;
   text-align: center;
 }
+.abstract { margin-top: 22px; }
+.abstract div { padding: 10px 0; border-top: 1px solid #ececec; }
+.abstract dt { font-size: 12px; font-weight: 500; }
+.abstract dd { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
+.log section { margin-top: 14px; }
+.log section > p { margin-top: 4px; font-size: 14px; line-height: 1.45; }
+.cosa { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
 .lede, .meta {
   text-align: center;
   font-size: 14px;
@@ -178,6 +185,7 @@ h2 {
 .alert { font-weight: 500; }
 
 .outcome-rail { position: sticky; top: 20px; }
+.outcome .spark { margin: 4px 0 12px; }
 .outcome {
   background: #fff;
   padding: 16px 16px 18px;
