@@ -14,6 +14,9 @@ import {
   clock,
   dayFacts,
   buildOutcome,
+  adherenceReport,
+  classifyExecution,
+  classifyPrescription,
   dayIndex,
   diffDays,
   easyPct,
@@ -29,8 +32,10 @@ import {
   pad3,
   parseFormula,
   plannedKm,
+  prescriptionLabel,
   sessionLabel,
   shortDate,
+  studyFindings,
   signed,
   sourceSpans,
   spanText,
@@ -60,7 +65,10 @@ function windowRows(rows, from, to) {
   return rows.filter((row) => row.date >= from && row.date <= to);
 }
 
-export function render(root, ctx, portraits = new Map()) {
+let figN = 2;
+
+export function render(root, ctx) {
+  figN = 2;
   resetCharts();
   const from = CHART_FROM;
   const to = ctx.chartTo;
@@ -97,23 +105,33 @@ export function render(root, ctx, portraits = new Map()) {
   const outcome = buildOutcome(ctx, start);
   const esito = dayNumber >= 1 ? `Esito al Giorno ${pad3(dayNumber)}` : "Esito";
   const consiglio = latestConsiglio(ctx);
+  const adherence = adherenceReport(ctx);
+  const findings = studyFindings(ctx, start, outcome, adherence);
+  const elapsed = diffDays(start, ctx.meta.data_as_of);
+  const updated = ctx.meta.data_as_of.split("-").reverse().join(".");
 
   root.innerHTML = `
     <header class="topline">
       <a class="brand" href="#top">${esc(SITE_NAME)}</a>
       <nav aria-label="Sezioni">
         <a href="#diario">Diario</a>
+        <a href="#ciclo">Ciclo</a>
+        <a href="#regole">Regole</a>
         <a href="#appendice">Appendice</a>
       </nav>
-      <span class="now">${esc(giorno)}</span>
+      <span class="now"><i class="dot"></i> aggiornato ${esc(updated)}</span>
     </header>
-    <div class="hero-visual" id="hero-visual" role="img" aria-label="Forma generata dai dati di recupero e frequenza cardiaca"></div>
     <div class="shell" id="top">
       <div class="maincol">
-      ${protocol(ctx, outcome, giorno)}
+      ${protocol(ctx, outcome, giorno, elapsed, plan)}
+      ${findingsBlock(findings)}
+      ${loopBlock()}
       <main id="diario">
-        ${tavole(portraits)}
-        ${logbook(ctx, portraits)}
+        <h2>Diario delle <em>decisioni</em></h2>
+        <p class="dek">Una scheda uguale per ogni giorno, dalla più recente.</p>
+        ${logbook(ctx)}
+        ${prescriptionFigure(ctx)}
+        ${rulesBlock(consiglio)}
         <details class="appendix" id="appendice">
           <summary>Appendice strumenti</summary>
           <p class="dek">Grafici. Si aprono solo qui.</p>
@@ -126,7 +144,6 @@ export function render(root, ctx, portraits = new Map()) {
       </main>
       ${footer()}
       </div>
-      <aside class="outcome-rail">${outcomePanel(outcome, esito, "rail", consiglio)}</aside>
     </div>
   `;
   wireLog(root);
@@ -157,7 +174,11 @@ function wireLog(root) {
   if (raw) openEntry(`giorno-${pad3(Number(raw))}`);
 }
 
-function protocol(ctx, outcome, giorno) {
+function protocol(ctx, outcome, giorno, elapsed, plan) {
+  const paceArrow = outcome.pace == null ? "" : outcome.pace > 1 ? "↑" : outcome.pace < -1 ? "↓" : "→";
+  const lnArrow = outcome.lnDelta == null ? "" : outcome.lnDelta > 0.05 ? "↑" : outcome.lnDelta < -0.05 ? "↓" : "→";
+  const adherence = adherenceReport(ctx);
+  const adherenceValue = adherence.scored.length ? `${adherence.hits}/${adherence.scored.length}` : "n.d.";
   return `
     <section class="doc protocol">
       <header class="sheet-top">
@@ -165,29 +186,98 @@ function protocol(ctx, outcome, giorno) {
         <span>${esc(ATHLETE_NAME)}, ${esc(ATHLETE_CITY)}</span>
         <span class="sq" aria-hidden="true"></span>
       </header>
-      <h1>${esc(SITE_NAME)}</h1>
-      <dl class="abstract">
+      <div class="hero-grid">
         <div>
-          <dt>Domanda di ricerca</dt>
-          <dd>${esc(RESEARCH_QUESTION)}</dd>
+          <h1>Allenato da un’<em>intelligenza</em>.</h1>
+          <p class="lede">${esc(RESEARCH_QUESTION)}</p>
+          <figure class="photo-slot">
+            <div>Foto</div>
+            <figcaption>Posto vuoto per una foto di Lorenzo, per esempio il polso con il Garmin.</figcaption>
+          </figure>
+          <p class="goal">10 km in 37′</p>
+          <p class="meta">${elapsed} giorni dall’inizio, ${esc(giorno)}. Obiettivo ${esc(plan.goal.target_time)}.</p>
         </div>
+        <div class="indicators" aria-label="Indicatori">
+          <div>
+            <p class="label">Efficienza, dal giorno 1</p>
+            <p class="ind-value">${paceArrow} ${outcome.pace == null ? "n.d." : esc(signed(outcome.pace, 1))}</p>
+            <p class="meta">${esc(outcome.paceWord)}. In raccolta.</p>
+          </div>
+          <div>
+            <p class="label">lnRMSSD, 7 giorni</p>
+            <p class="ind-value">${lnArrow} ${outcome.lnDelta == null ? "n.d." : esc(signed(outcome.lnDelta, 2))}</p>
+            <p class="meta">${outcome.ln7 == null ? "" : `Valore ${esc(num(outcome.ln7, 2))}. `}${esc(outcome.lnWord)}. In raccolta.</p>
+          </div>
+          <div>
+            <p class="label">Aderenza</p>
+            <p class="ind-value">${esc(adherenceValue)}</p>
+            <p class="meta">Prescrizioni verificabili. In raccolta.</p>
+          </div>
+        </div>
+      </div>
+      <dl class="abstract">
         <div>
           <dt>Ipotesi</dt>
           <dd>Un coach AI che usa i dati di Garmin e Oura migliora la capacità aerobica e il recupero rispetto alla baseline.</dd>
         </div>
         <div>
           <dt>Disegno</dt>
-          <dd>N = 1. Baseline: 1–26 novembre 2026. Intervento: dal 27 novembre 2026.</dd>
+          <dd>N = 1. Baseline: 1–26 novembre 2026. Intervento: dal 27 novembre 2026. Dispositivi: Garmin, Oura, WHOOP.</dd>
         </div>
         <div>
           <dt>Esiti primari</dt>
-          <dd>FC al passo rispetto all’atteso, come misura di efficienza aerobica. lnRMSSD a 7 giorni rispetto alla baseline, come misura di recupero.</dd>
+          <dd>FC al passo rispetto all’atteso. lnRMSSD a 7 giorni rispetto alla baseline dei 60 giorni precedenti.</dd>
         </div>
         <div>
           <dt>Esito al ${esc(giorno)}</dt>
-          <dd>${esc(outcome.sentence)}</dd>
+          <dd>${esc(outcome.sentence)} In raccolta.</dd>
         </div>
       </dl>
+      <p class="limit">Le misure da polso e da anello non sono cliniche. HRV e FC a riposo cambiano con il dispositivo.</p>
+    </section>
+  `;
+}
+
+function findingsBlock(findings) {
+  return `
+    <section class="doc">
+      <h2>Cosa ha <em>imparato</em> l’AI</h2>
+      <p class="dek">Solo ciò che i giorni già nel dataset permettono di dire.</p>
+      <ol class="findings">
+        ${findings.map((item, index) => `<li><span>${index + 1}</span><p>${esc(item.text)}</p><em>${esc(item.confidence)}</em></li>`).join("")}
+      </ol>
+    </section>
+  `;
+}
+
+function loopBlock() {
+  const steps = [
+    ["Dati", "Garmin, Oura, WHOOP"],
+    ["Analisi", "CTL, ATL, TSB, HRV e SWC, FC al passo"],
+    ["Decisione", "Prescrizione per il giorno dopo"],
+    ["Eseguito", "Quello che risulta nel dataset"],
+    ["Esito", "Misure del giorno successivo"],
+  ];
+  return `
+    <section class="doc" id="ciclo">
+      <h2>Come l’AI <em>allena</em></h2>
+      <p class="dek">Il ciclo torna ai dati del mattino dopo.</p>
+      <ol class="loop">
+        ${steps.map(([name, detail]) => `<li><strong>${name}</strong><span>${detail}</span></li>`).join("")}
+      </ol>
+    </section>
+  `;
+}
+
+function rulesBlock(consiglio) {
+  const poi = Array.isArray(consiglio?.poi) ? consiglio.poi : [];
+  return `
+    <section class="doc" id="regole">
+      <h2>Regole <em>decisionali</em></h2>
+      <p class="dek">Prescrizioni già scritte. Non sono risultati.</p>
+      ${consiglio?.cosa ? `<p><strong>${esc(consiglio.cosa)}</strong> ${esc(consiglio.target || "")}</p>` : `<p>In raccolta.</p>`}
+      ${poi.length ? `<ul class="poi">${poi.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
+      <p class="why">Venerdì 4 dicembre: 5×3 min se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.</p>
     </section>
   `;
 }
@@ -210,7 +300,7 @@ function tavole(portraits) {
   `;
 }
 
-function logbook(ctx, portraits = new Map()) {
+function logbook(ctx) {
   const pages = [];
   for (let date = EXPERIMENT_START; date <= ctx.chartTo; date = addDays(date, 1)) {
     const daily = ctx.byDate.get(date);
@@ -224,49 +314,132 @@ function logbook(ctx, portraits = new Map()) {
     });
   }
   pages.reverse();
-  return pages.map((page) => logPage(ctx, page, page.date === ctx.chartTo, portraits.get(page.date))).join("");
+  return `<div class="days">${pages.map((page, index, all) => logPage(ctx, page, page.date === ctx.chartTo, all[index + 1]?.note || null)).join("")}</div>`;
 }
 
-function logPage(ctx, page, latest, plate) {
+function executionLine(ctx, date) {
+  const incoming = ctx.journal.find((entry) => entry.consiglio?.per === date);
+  const daily = ctx.byDate.get(date);
+  const runs = ctx.runs.filter((run) => run.date === date);
+  if (!incoming) return { text: "Nessuna prescrizione precedente.", badge: "n.d." };
+  const prescribed = classifyPrescription(incoming.consiglio);
+  const executed = daily ? classifyExecution(daily, runs) : "non verificabile";
+  let badge = "non verificabile";
+  if (prescribed === "forza") badge = "non verificabile";
+  else if (prescribed && executed && executed !== "non verificabile" && prescribed === executed) badge = "aderente";
+  else if (prescribed && executed && executed !== "non verificabile") badge = "non aderente";
+  const runNote = runs[0]
+    ? `${sessionLabel(runs[0].session_type)}, ${km(runs[0].distance_km)} km, FC ${num(runs[0].avg_hr, 0)} bpm`
+    : "nessuna corsa nel dataset";
+  return {
+    text: `Prescritto: ${prescriptionLabel(prescribed)}. Eseguito: ${prescriptionLabel(executed)}. ${runNote}.`,
+    badge,
+  };
+}
+
+function logPage(ctx, page, latest, previousNote) {
   const { date, n, daily, note, runs } = page;
   const id = `giorno-${pad3(n)}`;
   const status = note?.status || daily.anomaly_status || "—";
-  const when = `Giorno ${pad3(n)} · ${weekdayShort(date)} ${shortDate(date)} ${date.slice(0, 4)}`;
-  const interpretation = note?.note || "Interpretazione non ancora scritta.";
-  const esito = note?.esito || (latest ? "Si scrive al giorno successivo." : "Non ancora scritto.");
+  const [year, month, day] = date.split("-");
+  const stamp = `DAY ${pad3(n)} / ${day}.${month}.${year}`;
+  const band = ctx.hrvBand.get(date);
+  const hrvDelta = band && daily.ln_rmssd != null ? daily.ln_rmssd - band.mean : null;
   const paceValue = runs.find((run) => run.hr_vs_expected_bpm != null)?.hr_vs_expected_bpm ?? null;
-  const observed = [
-    `FC a riposo ${daily.resting_hr == null ? "non misurata" : `${num(daily.resting_hr, 0)} bpm`}.`,
-    `HRV ${daily.hrv_ms == null ? "non misurata" : `${num(daily.hrv_ms, 0)} ms`}${daily.ln_rmssd == null ? "" : ` (ln ${num(daily.ln_rmssd, 2)})`}.`,
-    `Sonno ${hours(daily.sleep_h)}${daily.sleep_score == null ? "" : `, punteggio ${num(daily.sleep_score, 0)}`}.`,
-    `Carico ${num(daily.training_load, 0)}. TSB ${signed(daily.tsb, 1)}.`,
-    paceValue == null ? "" : `FC al passo ${signed(paceValue, 1)} bpm.`,
-  ].filter(Boolean).join(" ");
+  const done = executionLine(ctx, date);
+  const result = note?.esito || (latest ? "In raccolta." : "Non ancora scritto.");
+  const yesterday = previousNote?.esito || "Nessun esito del giorno precedente.";
   return `
-    <article class="doc log" id="${id}">
-      <header class="sheet-top">
-        <a href="#${id}" data-giorno="${id}">Giorno ${esc(pad3(n))}</a>
-        <a href="#${id}" data-giorno="${id}">${esc(when.replace(/^Giorno \d+ · /, ""))}</a>
+    <article class="day" id="${id}">
+      <header class="day-stamp">
+        <a href="#${id}" data-giorno="${id}">${esc(stamp)}</a>
         <span class="pill ${statusClass(status)}">${esc(status)}</span>
       </header>
-      ${plate ? `<figure class="plate"><img src="${plate.url}" alt="Tavola ${esc(pad3(n))}" /><figcaption>Tav. ${esc(pad3(n))}</figcaption></figure>` : ""}
-      <section>
-        <p class="label">Osservazione</p>
-        <p>${esc(observed)}</p>
+      <div class="metrics" aria-label="Cosa ha visto l’AI">
+        <div>
+          <p class="label">HRV vs baseline</p>
+          <strong>${hrvDelta == null ? "n.d." : esc(signed(hrvDelta, 2))}</strong>
+          <span>${daily.ln_rmssd == null ? "" : `ln ${esc(num(daily.ln_rmssd, 2))}`}</span>
+        </div>
+        <div>
+          <p class="label">FC a riposo</p>
+          <strong>${daily.resting_hr == null ? "n.d." : esc(num(daily.resting_hr, 0))}</strong>
+          <span>bpm</span>
+        </div>
+        <div>
+          <p class="label">FC al passo</p>
+          <strong>${paceValue == null ? "n.d." : esc(signed(paceValue, 1))}</strong>
+          <span>${paceValue == null ? "nessuna corsa utile" : "bpm"}</span>
+        </div>
+        <div>
+          <p class="label">Carico</p>
+          <strong>${esc(num(daily.training_load, 0))}</strong>
+          <span>TSB ${esc(signed(daily.tsb, 1))}</span>
+        </div>
+      </div>
+      <section class="decision-block">
+        <p class="label">Cosa ha deciso, e perché</p>
+        ${note?.consiglio ? adviceBody(note.consiglio) : `<p>In raccolta.</p>`}
       </section>
       <section>
-        <p class="label">Interpretazione</p>
-        <p>${esc(interpretation)}</p>
+        <p class="label">Cosa ho fatto <span class="badge">${esc(done.badge)}</span></p>
+        <p>${esc(done.text)}</p>
       </section>
       <section>
-        <p class="label">Intervento</p>
-        ${note?.consiglio ? adviceBody(note.consiglio) : `<p>Non ancora scritto.</p>`}
-      </section>
-      <section>
-        <p class="label">Esito</p>
-        <p>${esc(esito)}</p>
+        <p class="label">Risultato</p>
+        <p>${esc(result)}</p>
+        <p class="why">Esito del giorno precedente: ${esc(yesterday)}</p>
       </section>
     </article>
+  `;
+}
+
+function prescriptionFigure(ctx) {
+  const rows = [];
+  for (let date = EXPERIMENT_START; date <= ctx.chartTo; date = addDays(date, 1)) {
+    const daily = ctx.byDate.get(date);
+    if (!daily) continue;
+    const incoming = ctx.journal.find((entry) => entry.consiglio?.per === date);
+    const runs = ctx.runs.filter((run) => run.date === date);
+    rows.push({
+      date,
+      label: `${date.slice(8)}.${date.slice(5, 7)}`,
+      prescribed: incoming ? classifyPrescription(incoming.consiglio) : null,
+      readiness: daily.oura_readiness,
+      pace: runs.find((run) => run.hr_vs_expected_bpm != null)?.hr_vs_expected_bpm ?? null,
+    });
+  }
+  const w = 720;
+  const h = 200;
+  const pad = { l: 28, r: 16, t: 18, b: 32 };
+  const n = Math.max(1, rows.length - 1);
+  const xOf = (index) => pad.l + (index / n) * (w - pad.l - pad.r);
+  const yPace = (value) => pad.t + (1 - (value + 16) / 32) * (h - pad.t - pad.b);
+  const yReady = (value) => pad.t + (1 - (value - 60) / 40) * (h - pad.t - pad.b);
+  const readyPts = rows.map((row, index) => row.readiness == null ? null : `${index === 0 ? "M" : "L"}${xOf(index).toFixed(1)} ${yReady(row.readiness).toFixed(1)}`);
+  const pacePts = rows.map((row, index) => (row.pace == null ? null : [index, row.pace]));
+  const lastPace = [...pacePts].reverse().find(Boolean);
+  const halftone = lastPace
+    ? [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, -2]]
+      .map(([dx, dy]) => `<circle cx="${(xOf(lastPace[0]) + dx).toFixed(1)}" cy="${(yPace(lastPace[1]) + dy).toFixed(1)}" r="1.1" fill="#c4523a"/>`)
+      .join("")
+    : "";
+  return `
+    <section class="doc" id="prescrizioni">
+      <h2>Prescrizioni e <em>risultati</em></h2>
+      <p class="dek">La prescrizione del giorno, la readiness e la FC al passo.</p>
+      <figure class="fig">
+        <figcaption><span class="kicker">Fig. 1</span></figcaption>
+        <svg class="trace" viewBox="0 0 ${w} ${h}" role="img" aria-label="Prescrizioni, readiness e FC al passo">
+          <line x1="${pad.l}" y1="${yPace(0).toFixed(1)}" x2="${w - pad.r}" y2="${yPace(0).toFixed(1)}" stroke="#d9d4cc" stroke-width="8"/>
+          <path d="${readyPts.filter(Boolean).join(" ")}" fill="none" stroke="#111" stroke-width="1"/>
+          ${pacePts.filter(Boolean).map(([index, value]) => `<circle cx="${xOf(index).toFixed(1)}" cy="${yPace(value).toFixed(1)}" r="1.4" fill="#111"/>`).join("")}
+          ${halftone}
+          ${rows.map((row, index) => `<text x="${xOf(index)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#5c5852">${esc(row.label)} ${esc(prescriptionLabel(row.prescribed))}</text>`).join("")}
+        </svg>
+        <p class="fig-note">${rows.length < 7 ? "In raccolta. " : ""}${rows.length} giorni. Linea: readiness Oura. Punti: FC al passo, bpm rispetto all’atteso. Il punto misurato oggi è in corallo.</p>
+      </figure>
+    </section>
   `;
 }
 
@@ -412,10 +585,12 @@ function oggi(ctx, entry, entryDay, latest) {
 }
 
 function fig(id, kicker, title, note, klass = "") {
+  const n = figN;
+  figN += 1;
   return `
     <figure class="fig">
       <figcaption>
-        <span class="kicker">${esc(kicker)}</span>
+        <span class="kicker">Fig. ${n}. ${esc(kicker)}</span>
         <span class="fig-title">${esc(title)}</span>
       </figcaption>
       <div class="chart ${klass}" id="${id}"></div>

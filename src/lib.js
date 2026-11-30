@@ -439,6 +439,119 @@ function diffOrNull(now, base) {
   return now - base;
 }
 
+export function classifyPrescription(consiglio) {
+  if (!consiglio) return null;
+  const cosa = (consiglio.cosa || "").toLowerCase();
+  if (cosa.includes("nessuna corsa") || cosa.includes("riposo")) return "riposo";
+  if (cosa.includes("forza")) return "forza";
+  if (cosa.includes("facile") || cosa.includes("intensit")) return "facile";
+  if (cosa.includes("qualit") || cosa.includes("intervall")) return "qualita";
+  const text = `${cosa} ${consiglio.target || ""}`.toLowerCase();
+  if (text.includes("forza")) return "forza";
+  if (text.includes("riposo") || text.includes("nessuna corsa")) return "riposo";
+  if (text.includes("facile")) return "facile";
+  return null;
+}
+
+export function classifyExecution(daily, runs) {
+  if (!runs.length && (daily?.training_load == null || daily.training_load === 0)) return "riposo";
+  if (!runs.length) return "non verificabile";
+  const hard = runs.some((run) => {
+    const zones = run.zones_s;
+    const high = zones ? (zones.z4 || 0) + (zones.z5 || 0) : 0;
+    return run.session_type === "intervals" || run.session_type === "tempo" || high > 60;
+  });
+  return hard ? "qualita" : "facile";
+}
+
+const PRESCRIPTION_LABEL = {
+  riposo: "riposo",
+  facile: "facile",
+  qualita: "qualità",
+  forza: "forza",
+  "non verificabile": "non verificabile",
+};
+
+export function prescriptionLabel(key) {
+  return PRESCRIPTION_LABEL[key] || "n.d.";
+}
+
+export function adherenceReport(ctx) {
+  const checks = [];
+  for (const entry of ctx.journal) {
+    const consiglio = entry.consiglio;
+    if (!consiglio?.per) continue;
+    const day = ctx.byDate.get(consiglio.per);
+    if (!day) continue;
+    const runs = ctx.runs.filter((run) => run.date === consiglio.per);
+    const prescribed = classifyPrescription(consiglio);
+    const executed = classifyExecution(day, runs);
+    let verdict = "non verificabile";
+    if (prescribed === "forza") verdict = "non verificabile";
+    else if (prescribed && executed && executed !== "non verificabile" && prescribed === executed) verdict = "aderente";
+    else if (prescribed && executed && executed !== "non verificabile") verdict = "non aderente";
+    checks.push({ date: consiglio.per, from: entry.date, prescribed, executed, verdict });
+  }
+  const scored = checks.filter((item) => item.verdict === "aderente" || item.verdict === "non aderente");
+  return {
+    checks,
+    scored,
+    hits: scored.filter((item) => item.verdict === "aderente").length,
+  };
+}
+
+export function studyFindings(ctx, start, outcome, adherence) {
+  const findings = [];
+  const interval = ctx.runs.find((run) => run.date >= start && run.session_type === "intervals");
+  if (interval) {
+    const next = ctx.runs.find((run) => run.date > interval.date && run.hr_vs_expected_bpm != null);
+    if (next) {
+      const dec = next.decoupling_applies && next.decoupling_pct != null ? ` Disaccoppiamento ${num(next.decoupling_pct, 1)}%.` : "";
+      findings.push({
+        confidence: "bassa",
+        text: `Dopo la seduta intervallata del ${shortDate(interval.date)}, la FC al passo del ${shortDate(next.date)} è ${signed(next.hr_vs_expected_bpm, 1)} bpm.${dec} n = 1.`,
+      });
+    }
+  }
+  const below = ctx.daily.filter((day) => {
+    if (day.date < start || day.date > ctx.chartTo || day.ln_rmssd == null) return false;
+    const band = ctx.hrvBand.get(day.date);
+    return band && day.ln_rmssd < band.low;
+  });
+  if (below.length) {
+    const first = below[0];
+    const back = ctx.daily.find((day) => {
+      if (day.date <= first.date || day.ln_rmssd == null) return false;
+      const band = ctx.hrvBand.get(day.date);
+      return band && day.ln_rmssd >= band.low && day.ln_rmssd <= band.high;
+    });
+    findings.push({
+      confidence: "bassa",
+      text: back
+        ? `Il ${shortDate(first.date)} lnRMSSD è ${num(first.ln_rmssd, 2)}, sotto la banda a 60 giorni. Il ${shortDate(back.date)} è ${num(back.ln_rmssd, 2)}, dentro la banda. n = 1.`
+        : `Il ${shortDate(first.date)} lnRMSSD è ${num(first.ln_rmssd, 2)}, sotto la banda a 60 giorni. Nessun rientro successivo nel dataset. n = 1.`,
+    });
+  }
+  if (adherence.scored.length) {
+    findings.push({
+      confidence: "bassa",
+      text: `Prescrizioni con un giorno successivo nel dataset e un’esecuzione verificabile: ${adherence.hits} su ${adherence.scored.length}. In raccolta.`,
+    });
+  } else {
+    findings.push({
+      confidence: "bassa",
+      text: "Aderenza alle prescrizioni: in raccolta. Manca un giorno successivo verificabile.",
+    });
+  }
+  if (outcome.lnDelta != null) {
+    findings.push({
+      confidence: "bassa",
+      text: `lnRMSSD a 7 giorni è ${num(outcome.ln7, 2)}, ${signed(outcome.lnDelta, 2)} rispetto alla media dei 60 giorni prima del 27 novembre. ${outcome.lnWord}. La finestra di intervento è di ${diffDays(start, ctx.chartTo) + 1} giorni.`,
+    });
+  }
+  return findings;
+}
+
 export function afterView(date, ctx) {
   const dates = [1, 2].map((n) => addDays(date, n)).filter((d) => ctx.byDate.has(d));
   if (!dates.length) return { empty: true, chains: [], lines: [] };

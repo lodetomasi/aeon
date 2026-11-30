@@ -288,6 +288,16 @@ export function lineChart(host, opts) {
   for (const item of kept) {
     svg.append(text(item.x, height - 8, opts.xFormat(item.date), t.ink2, { "text-anchor": item.anchor }));
   }
+
+  const primary = (opts.series || []).find((series) => series.points?.some((point) => point.y != null));
+  const last = primary?.points?.slice().reverse().find((point) => point.y != null && point.date >= opts.from && point.date <= opts.to);
+  if (last) {
+    const x = xOf(last.date);
+    const y = yOf(last.y);
+    for (const [dx, dy] of [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3], [2.1, 2.1], [-2.1, -2.1]]) {
+      svg.append(el("circle", { cx: x + dx, cy: y + dy, r: 1.05, fill: "#c4523a" }));
+    }
+  }
 }
 
 export function barChart(host, opts) {
