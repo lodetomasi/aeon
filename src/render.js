@@ -186,35 +186,36 @@ function protocol(ctx, outcome, giorno, elapsed, plan) {
         <span>${esc(ATHLETE_NAME)}, ${esc(ATHLETE_CITY)}</span>
         <span class="sq" aria-hidden="true"></span>
       </header>
-      <div class="hero-grid">
-        <div>
+      <figure class="hero-photo">
+        <picture>
+          <source srcset="/img/hero-futurista.webp" type="image/webp" />
+          <img src="/img/hero-futurista.jpg" width="1280" height="720" alt="Polso con orologio sportivo: il punto corallo è dove il sensore misura il battito" />
+        </picture>
+        <div class="hero-copy">
           <h1>Allenato da un’<em>intelligenza</em>.</h1>
           <p class="lede">${esc(RESEARCH_QUESTION)}</p>
-          <figure class="photo-slot">
-            <div>Foto</div>
-            <figcaption>Posto vuoto per una foto di Lorenzo, per esempio il polso con il Garmin.</figcaption>
-          </figure>
-          <p class="goal">10 km in 37′</p>
-          <p class="meta">${elapsed} giorni dall’inizio, ${esc(giorno)}. Obiettivo ${esc(plan.goal.target_time)}.</p>
         </div>
-        <div class="indicators" aria-label="Indicatori">
-          <div>
-            <p class="label">Efficienza, dal giorno 1</p>
-            <p class="ind-value">${paceArrow} ${outcome.pace == null ? "n.d." : esc(signed(outcome.pace, 1))}</p>
-            <p class="meta">${esc(outcome.paceWord)}. In raccolta.</p>
-          </div>
-          <div>
-            <p class="label">lnRMSSD, 7 giorni</p>
-            <p class="ind-value">${lnArrow} ${outcome.lnDelta == null ? "n.d." : esc(signed(outcome.lnDelta, 2))}</p>
-            <p class="meta">${outcome.ln7 == null ? "" : `Valore ${esc(num(outcome.ln7, 2))}. `}${esc(outcome.lnWord)}. In raccolta.</p>
-          </div>
-          <div>
-            <p class="label">Aderenza</p>
-            <p class="ind-value">${esc(adherenceValue)}</p>
-            <p class="meta">Prescrizioni verificabili. In raccolta.</p>
-          </div>
+        <figcaption>Fig. 0 — immagine illustrativa</figcaption>
+      </figure>
+      <div class="indicators" aria-label="Indicatori">
+        <div class="readout">
+          <p class="label">Efficienza, dal giorno 1</p>
+          <p class="ind-value">${paceArrow} <span data-count="${outcome.pace ?? ""}" data-digits="1" data-signed="1">${outcome.pace == null ? "n.d." : esc(signed(outcome.pace, 1))}</span></p>
+          <p class="meta">${esc(outcome.paceWord)}. In raccolta.</p>
+        </div>
+        <div class="readout">
+          <p class="label">lnRMSSD, 7 giorni</p>
+          <p class="ind-value">${lnArrow} <span data-count="${outcome.lnDelta ?? ""}" data-digits="2" data-signed="1">${outcome.lnDelta == null ? "n.d." : esc(signed(outcome.lnDelta, 2))}</span></p>
+          <p class="meta">${outcome.ln7 == null ? "" : `Valore ${esc(num(outcome.ln7, 2))}. `}${esc(outcome.lnWord)}. In raccolta.</p>
+        </div>
+        <div class="readout">
+          <p class="label">Aderenza</p>
+          <p class="ind-value">${esc(adherenceValue)}</p>
+          <p class="meta">Prescrizioni verificabili. In raccolta.</p>
         </div>
       </div>
+      <p class="goal">10 km in 37′</p>
+      <p class="meta">${elapsed} giorni dall’inizio, ${esc(giorno)}. Obiettivo ${esc(plan.goal.target_time)}.</p>
       <dl class="abstract">
         <div>
           <dt>Ipotesi</dt>
@@ -276,8 +277,7 @@ function rulesBlock(consiglio) {
       <h2>Regole <em>decisionali</em></h2>
       <p class="dek">Prescrizioni già scritte. Non sono risultati.</p>
       ${consiglio?.cosa ? `<p><strong>${esc(consiglio.cosa)}</strong> ${esc(consiglio.target || "")}</p>` : `<p>In raccolta.</p>`}
-      ${poi.length ? `<ul class="poi">${poi.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
-      <p class="why">Venerdì 4 dicembre: 5×3 min se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.</p>
+      ${poi.length ? `<ul class="poi">${poi.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>` : `<p class="why">Venerdì 4 dicembre: 5×3 min se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.</p>`}
     </section>
   `;
 }
@@ -421,7 +421,7 @@ function prescriptionFigure(ctx) {
   const lastPace = [...pacePts].reverse().find(Boolean);
   const halftone = lastPace
     ? [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, -2]]
-      .map(([dx, dy]) => `<circle cx="${(xOf(lastPace[0]) + dx).toFixed(1)}" cy="${(yPace(lastPace[1]) + dy).toFixed(1)}" r="1.1" fill="#c4523a"/>`)
+      .map(([dx, dy]) => `<circle cx="${(xOf(lastPace[0]) + dx).toFixed(1)}" cy="${(yPace(lastPace[1]) + dy).toFixed(1)}" r="1.1" fill="#ff6a4d"/>`)
       .join("")
     : "";
   return `
@@ -431,11 +431,16 @@ function prescriptionFigure(ctx) {
       <figure class="fig">
         <figcaption><span class="kicker">Fig. 1</span></figcaption>
         <svg class="trace" viewBox="0 0 ${w} ${h}" role="img" aria-label="Prescrizioni, readiness e FC al passo">
-          <line x1="${pad.l}" y1="${yPace(0).toFixed(1)}" x2="${w - pad.r}" y2="${yPace(0).toFixed(1)}" stroke="#d9d4cc" stroke-width="8"/>
-          <path d="${readyPts.filter(Boolean).join(" ")}" fill="none" stroke="#111" stroke-width="1"/>
-          ${pacePts.filter(Boolean).map(([index, value]) => `<circle cx="${xOf(index).toFixed(1)}" cy="${yPace(value).toFixed(1)}" r="1.4" fill="#111"/>`).join("")}
+          ${[0.25, 0.5, 0.75].map((t) => {
+            const y = pad.t + t * (h - pad.t - pad.b);
+            return `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${w - pad.r}" y2="${y.toFixed(1)}" stroke="rgba(242,239,233,0.12)" stroke-width="1"/>`;
+          }).join("")}
+          ${rows.map((_, index) => `<line x1="${xOf(index).toFixed(1)}" y1="${pad.t}" x2="${xOf(index).toFixed(1)}" y2="${h - pad.b}" stroke="rgba(242,239,233,0.08)" stroke-width="1"/>`).join("")}
+          <line x1="${pad.l}" y1="${yPace(0).toFixed(1)}" x2="${w - pad.r}" y2="${yPace(0).toFixed(1)}" stroke="rgba(242,239,233,0.08)" stroke-width="10"/>
+          <path d="${readyPts.filter(Boolean).join(" ")}" fill="none" stroke="#f2efe9" stroke-width="1"/>
+          ${pacePts.filter(Boolean).map(([index, value]) => `<circle cx="${xOf(index).toFixed(1)}" cy="${yPace(value).toFixed(1)}" r="1.4" fill="#f2efe9"/>`).join("")}
           ${halftone}
-          ${rows.map((row, index) => `<text x="${xOf(index)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#5c5852">${esc(row.label)} ${esc(prescriptionLabel(row.prescribed))}</text>`).join("")}
+          ${rows.map((row, index) => `<text x="${xOf(index)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#b7b1a8">${esc(row.label)} ${esc(prescriptionLabel(row.prescribed))}</text>`).join("")}
         </svg>
         <p class="fig-note">${rows.length < 7 ? "In raccolta. " : ""}${rows.length} giorni. Linea: readiness Oura. Punti: FC al passo, bpm rispetto all’atteso. Il punto misurato oggi è in corallo.</p>
       </figure>

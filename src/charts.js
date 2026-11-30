@@ -219,7 +219,7 @@ export function lineChart(host, opts) {
           d: current.pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(""),
           fill: "none",
           stroke: current.color,
-          "stroke-width": series.width || 1.4,
+          "stroke-width": series.width || 1,
           "stroke-linejoin": "round",
           "stroke-linecap": "round",
           "stroke-dasharray": series.dash || null,
@@ -295,7 +295,7 @@ export function lineChart(host, opts) {
     const x = xOf(last.date);
     const y = yOf(last.y);
     for (const [dx, dy] of [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3], [2.1, 2.1], [-2.1, -2.1]]) {
-      svg.append(el("circle", { cx: x + dx, cy: y + dy, r: 1.05, fill: "#c4523a" }));
+      svg.append(el("circle", { cx: x + dx, cy: y + dy, r: 1.05, fill: "#ff6a4d" }));
     }
   }
 }

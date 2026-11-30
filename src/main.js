@@ -34,10 +34,35 @@ async function main() {
     const ctx = buildCtx({ daily, runs, weekly, milestones, meta, journal }, romeToday());
     render(root, ctx);
     bindCharts();
+    countUp(root);
   } catch (err) {
     root.innerHTML = `<p class="banner">Non riesco a leggere i dati.</p><p class="lead">${esc(err instanceof Error ? err.message : "errore")}. Servono i file in /data.</p>`;
   }
   document.documentElement.dataset.ready = "1";
+}
+
+function countUp(root) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.querySelectorAll("[data-count]").forEach((el) => {
+    const raw = el.dataset.count;
+    if (raw === "" || Number.isNaN(Number(raw))) return;
+    const target = Number(raw);
+    const digits = Number(el.dataset.digits || 0);
+    const signed = el.dataset.signed === "1";
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / 1000);
+      const eased = 1 - (1 - t) ** 3;
+      const value = target * eased;
+      const body = Math.abs(value).toLocaleString("it-IT", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+      el.textContent = !signed ? body : value > 0 ? `+${body}` : value < 0 ? `−${body}` : body;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 }
 
 document.title = SITE_NAME;
