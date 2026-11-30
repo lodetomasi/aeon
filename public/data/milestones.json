@@ -1,0 +1,88 @@
+{
+ "athlete": {
+  "first_name": "Lorenzo"
+ },
+ "experiment": {
+  "title": "Esperimento: AI + wearables per prestazioni e salute",
+  "question": "L'AI, con l'aiuto di dispositivi indossabili, può migliorare le mie prestazioni e la mia salute?",
+  "start_date": "2026-11-30",
+  "devices": [
+   "Garmin (orologio)",
+   "Oura (anello)",
+   "WHOOP (bracciale)"
+  ]
+ },
+ "personal_records": [
+  {
+   "event": "5k",
+   "time": "18:58",
+   "time_s": 1138,
+   "date": null
+  },
+  {
+   "event": "10k",
+   "time": "38:35",
+   "time_s": 2315,
+   "date": "2025-05-11"
+  },
+  {
+   "event": "half_marathon",
+   "time": "1:25:07",
+   "time_s": 5107,
+   "date": "2025-09-14",
+   "race": "Copenhagen Half Marathon"
+  },
+  {
+   "event": "marathon",
+   "time": "3:07:51",
+   "time_s": 11271,
+   "date": "2026-03-22"
+  }
+ ],
+ "current_plan": {
+  "block_weeks": 12,
+  "start": "2026-11-24",
+  "end": "2027-02-14",
+  "tests": [
+   {
+    "event": "5k",
+    "date": "2027-01-17"
+   },
+   {
+    "event": "10k",
+    "date": "2027-02-14"
+   }
+  ],
+  "goal": {
+   "event": "10k",
+   "target_time": "~37:00",
+   "target_s": 2220
+  },
+  "weekly_km_cap": 45
+ },
+ "thresholds": {
+  "hr_max": 187,
+  "vt1_hr": 144,
+  "lthr": 164,
+  "easy_hr_range": [
+   125,
+   142
+  ],
+  "zones_bpm": {
+   "z1": "<125",
+   "z2": "125-143",
+   "z3": "144-157",
+   "z4": "158-168",
+   "z5": ">=169"
+  }
+ },
+ "hr_pace_baseline": {
+  "formula": "HR = 29.1 + 31.9 * v (m/s)",
+  "fit_on": "corse facili, 60 giorni fino al 2026-11-29",
+  "speed_range_ms": [
+   2.64,
+   3.82
+  ],
+  "between_run_sd_bpm": 5.7
+ }
+}

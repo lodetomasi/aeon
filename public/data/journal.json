@@ -1,0 +1,35 @@
+[
+  {
+    "date": "2026-11-27",
+    "day": 1,
+    "status": "OK",
+    "title": "Si parte con i 4×4′.",
+    "note": "Prima pagina del quaderno. Seduta intervallata, 7,04 km, frequenza massima 187. La notte è pulita: FC a riposo 37, HRV 100, readiness 89.",
+    "decision": "Qualità confermata. Questa è la seduta uno."
+  },
+  {
+    "date": "2026-11-28",
+    "day": 2,
+    "status": "ALLERTA",
+    "title": "Il cuore costa dodici battiti in più.",
+    "note": "Stesso passo, FC a +12,6 bpm sull’atteso. Disaccoppiamento 13,1% su 7,61 km che rientravano nei criteri del facile. Sopra le soglie di allerta: +8 bpm e 10%.",
+    "decision": "Giornata facile. Nessuna intensità finché lo scarto non rientra."
+  },
+  {
+    "date": "2026-11-29",
+    "day": 3,
+    "status": "ATTENZIONE",
+    "title": "HRV sotto la banda personale.",
+    "note": "lnRMSSD 4,37, sotto la banda dei 60 giorni. Readiness 73. Il rilevatore segna l’HRV: FC a riposo 40, temperatura nella norma.",
+    "decision": "Niente intensità."
+  },
+  {
+    "date": "2026-11-30",
+    "day": 4,
+    "status": "OK",
+    "title": "Numeri buoni. Si riposa lo stesso.",
+    "note": "FC a riposo 39, HRV 90, readiness 84, sonno 93. Il rilevatore è OK. Il vincolo di oggi è di vita, non di fisiologia.",
+    "decision": "Riposo. Settimana ripianificata a circa 36 km.",
+    "outcome": "HRV e FC a riposo sono meglio della baseline. Allo stesso passo il cuore costa ancora di più. Il CTL è salito di poco. Oggi si riposa."
+  }
+]

@@ -1,0 +1,118 @@
+{
+ "dataset": "Esperimento: AI + wearables per prestazioni e salute",
+ "athlete_first_name": "Lorenzo",
+ "timezone": "Europe/Rome",
+ "range": {
+  "start": "2025-05-01",
+  "end": "2026-11-30"
+ },
+ "data_as_of": "2026-11-30",
+ "counts": {
+  "daily": 579,
+  "runs": 491,
+  "weekly": 84
+ },
+ "coverage_daily": {
+  "resting_hr": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 553
+  },
+  "hrv_ms": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 552
+  },
+  "sleep_score": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 526
+  },
+  "sleep_h": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 553
+  },
+  "deep_h": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 553
+  },
+  "rem_h": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 547
+  },
+  "body_battery": {
+   "first": "2025-05-01",
+   "last": "2026-11-29",
+   "days": 577
+  },
+  "oura_readiness": {
+   "first": "2026-11-25",
+   "last": "2026-11-30",
+   "days": 6
+  },
+  "oura_temp_dev": {
+   "first": "2026-11-25",
+   "last": "2026-11-30",
+   "days": 6
+  },
+  "whoop_recovery": {
+   "first": "2026-06-18",
+   "last": "2026-11-24",
+   "days": 65
+  },
+  "whoop_strain": {
+   "first": "2026-06-07",
+   "last": "2026-11-24",
+   "days": 72
+  },
+  "ctl": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 579
+  },
+  "weight": {
+   "first": "2026-01-17",
+   "last": "2026-06-28",
+   "days": 3
+  },
+  "anomaly_status": {
+   "first": "2025-05-01",
+   "last": "2026-11-30",
+   "days": 525
+  }
+ },
+ "coverage_runs": {
+  "with_zones": 489,
+  "with_decoupling": 369,
+  "with_hr_vs_expected": 378,
+  "without_stream": 2,
+  "stream_without_detail_dates": [
+   "2025-10-04"
+  ]
+ },
+ "source_counts": {
+  "resting_hr": {
+   "garmin": 520,
+   "oura": 6,
+   "whoop": 27
+  },
+  "hrv_ms": {
+   "garmin": 519,
+   "oura": 6,
+   "whoop": 27
+  },
+  "sleep_h": {
+   "garmin": 520,
+   "oura": 6,
+   "whoop": 27
+  },
+  "sleep_score": {
+   "garmin": 520,
+   "oura": 6
+  }
+ },
+ "refresh_errors": []
+}
