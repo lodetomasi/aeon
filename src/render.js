@@ -60,7 +60,7 @@ function windowRows(rows, from, to) {
   return rows.filter((row) => row.date >= from && row.date <= to);
 }
 
-export function render(root, ctx) {
+export function render(root, ctx, portraits = new Map()) {
   resetCharts();
   const from = CHART_FROM;
   const to = ctx.chartTo;
@@ -107,11 +107,13 @@ export function render(root, ctx) {
       </nav>
       <span class="now">${esc(giorno)}</span>
     </header>
+    <div class="hero-visual" id="hero-visual" role="img" aria-label="Forma generata dai dati di recupero e frequenza cardiaca"></div>
     <div class="shell" id="top">
       <div class="maincol">
       ${protocol(ctx, outcome, giorno)}
       <main id="diario">
-        ${logbook(ctx)}
+        ${tavole(portraits)}
+        ${logbook(ctx, portraits)}
         <details class="appendix" id="appendice">
           <summary>Appendice strumenti</summary>
           <p class="dek">Grafici. Si aprono solo qui.</p>
@@ -190,7 +192,25 @@ function protocol(ctx, outcome, giorno) {
   `;
 }
 
-function logbook(ctx) {
+function tavole(portraits) {
+  const items = [...portraits.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1);
+  if (!items.length) return "";
+  return `
+    <section class="doc" aria-label="Tavole">
+      <header class="sheet-top"><span>Tavole</span><span class="sq" aria-hidden="true"></span></header>
+      <div class="tavole">
+        ${items.map(([date, plate]) => `
+          <a href="#giorno-${pad3(plate.n)}" data-giorno="giorno-${pad3(plate.n)}">
+            <img src="${plate.url}" alt="Tavola ${pad3(plate.n)}" />
+            <span>Tav. ${esc(pad3(plate.n))}</span>
+          </a>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function logbook(ctx, portraits = new Map()) {
   const pages = [];
   for (let date = EXPERIMENT_START; date <= ctx.chartTo; date = addDays(date, 1)) {
     const daily = ctx.byDate.get(date);
@@ -204,10 +224,10 @@ function logbook(ctx) {
     });
   }
   pages.reverse();
-  return pages.map((page) => logPage(ctx, page, page.date === ctx.chartTo)).join("");
+  return pages.map((page) => logPage(ctx, page, page.date === ctx.chartTo, portraits.get(page.date))).join("");
 }
 
-function logPage(ctx, page, latest) {
+function logPage(ctx, page, latest, plate) {
   const { date, n, daily, note, runs } = page;
   const id = `giorno-${pad3(n)}`;
   const status = note?.status || daily.anomaly_status || "—";
@@ -229,6 +249,7 @@ function logPage(ctx, page, latest) {
         <a href="#${id}" data-giorno="${id}">${esc(when.replace(/^Giorno \d+ · /, ""))}</a>
         <span class="pill ${statusClass(status)}">${esc(status)}</span>
       </header>
+      ${plate ? `<figure class="plate"><img src="${plate.url}" alt="Tavola ${esc(pad3(n))}" /><figcaption>Tav. ${esc(pad3(n))}</figcaption></figure>` : ""}
       <section>
         <p class="label">Osservazione</p>
         <p>${esc(observed)}</p>

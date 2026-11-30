@@ -48,6 +48,27 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .topline nav a { font-size: 14px; }
 .now { margin-left: auto; font-size: 13px; }
 
+.hero-visual {
+  width: min(1040px, calc(100% - 40px));
+  height: min(68vh, 720px);
+  margin: 18px auto 0;
+  background: #161c20;
+  overflow: hidden;
+}
+.hero-visual canvas { width: 100%; height: 100%; display: block; }
+.tavole {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.tavole a { display: block; }
+.tavole img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.tavole span { display: block; margin-top: 6px; font-size: 12px; }
+.plate { margin: 14px 0 2px; }
+.plate img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+.plate figcaption { margin-top: 6px; font-size: 12px; }
+
 .shell {
   display: grid;
   grid-template-columns: minmax(0, 760px) 240px;
@@ -292,6 +313,8 @@ table.sheet .num { text-align: right; }
 
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; width: calc(100% - 20px); margin-top: 12px; }
+  .hero-visual { width: calc(100% - 20px); height: 48vh; }
+  .tavole { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .outcome-rail { position: static; order: -1; }
   .topline { width: calc(100% - 20px); flex-wrap: wrap; }
   .now { margin-left: 0; }

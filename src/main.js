@@ -4,8 +4,10 @@ import "./style.css";
 
 import { SITE_NAME } from "./config.js";
 import { bindCharts } from "./charts.js";
-import { buildCtx, esc, romeToday } from "./lib.js";
+import { mountHero, renderSpecimens } from "./generative.js";
+import { buildCtx, buildOutcome, esc, romeToday } from "./lib.js";
 import { render } from "./render.js";
+import { EXPERIMENT_START } from "./config.js";
 
 const root = document.querySelector("#app");
 
@@ -30,7 +32,9 @@ async function main() {
       throw new Error("forma dei file");
     }
     const ctx = buildCtx({ daily, runs, weekly, milestones, meta, journal }, romeToday());
-    render(root, ctx);
+    const portraits = renderSpecimens(ctx);
+    render(root, ctx, portraits);
+    mountHero(root.querySelector("#hero-visual"), ctx, buildOutcome(ctx, EXPERIMENT_START));
     bindCharts();
   } catch (err) {
     root.innerHTML = `<p class="banner">Non riesco a leggere i dati.</p><p class="lead">${esc(err instanceof Error ? err.message : "errore")}. Servono i file in /data.</p>`;
