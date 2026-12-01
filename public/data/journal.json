@@ -52,6 +52,7 @@
     "note": "FC a riposo, HRV e sonno sono nella norma. Il riposo di oggi non dipende da un segnale di allerta.",
     "decision": "Riposo. Settimana prevista intorno a 36 km.",
     "outcome": "Efficienza sotto l’atteso. Recupero vicino alla baseline.",
+    "esito": "Il 1° dicembre, dopo il riposo, il TSB sale da −1,9 a +5,8 e l’ACWR scende da 1,01 a 0,82. L’HRV però scende a 83 ms (ln 4,42, sotto la banda) e la FC a riposo sale a 41 bpm, dopo 5 h 52 di sonno. Il riposo ha scaricato il carico, non i marcatori notturni.",
     "consiglio": {
       "per": "2026-12-01",
       "cosa": "Domani: nessuna corsa.",
@@ -59,6 +60,25 @@
       "perche": "FC a riposo 39 bpm. HRV 90 ms (ln 4,50, in banda). Sonno 8 h 29, punteggio 93. TSB −1,9. ACWR 1,01. La FC al passo media dal giorno 1 resta sopra l’atteso.",
       "poi": [
         "2 dicembre: corsa facile, 6–8 km, FC 125–142 bpm.",
+        "4 dicembre: 5×3 min solo se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.",
+        "6 dicembre: 12 km. Ultimi 3 km a FC 150–157 bpm."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "day": 5,
+    "status": "ATTENZIONE",
+    "title": "HRV sotto la banda, sonno corto.",
+    "note": "lnRMSSD 4,42, sotto la banda a 60 giorni (4,49–4,58). Media a 7 giorni 4,54. FC a riposo 41 bpm, +1,1 sulla media a 60 giorni (39,9). Temperatura −0,15 °C, nella norma. Sonno 5 h 52, punteggio 65, profondo 1 h 07, REM 1 h 03. Readiness 79. TSB +5,8. ACWR 0,82.",
+    "decision": "Nessuna corsa. Forza a volume ridotto, nessuna intensità.",
+    "outcome": "Recupero sotto il Giorno 1: FC a riposo 37→41 bpm, lnRMSSD 4,61→4,42. CTL 61,0→59,7. FC al passo media +4,9 bpm sull’atteso.",
+    "consiglio": {
+      "per": "2026-12-02",
+      "cosa": "Domani: corsa facile, accorciata.",
+      "target": "6 km. FC 125–142 bpm. Nessuna intensità. Se domattina lnRMSSD è ancora sotto 4,49, riposo.",
+      "perche": "lnRMSSD 4,42 sotto la banda. Sonno 5 h 52. FC a riposo 41 bpm, sotto la soglia di allerta (+5). TSB +5,8. ACWR 0,82. Il carico è basso: il limite oggi è il recupero notturno, non la fatica.",
+      "poi": [
         "4 dicembre: 5×3 min solo se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.",
         "6 dicembre: 12 km. Ultimi 3 km a FC 150–157 bpm."
       ]

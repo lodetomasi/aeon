@@ -18,6 +18,7 @@ I dati si rigenerano ogni giorno con `export_public.py` (vedi in fondo).
 |---|---|---|
 | Garmin (orologio, Personal API) | FC a riposo, HRV notturna (RMSSD medio della notte), sonno, Body Battery, peso, attività, stream al secondo delle corse | dal 2025-05-01 (notte non indossato dal 2026-11-17) |
 | Oura (anello) | FC minima notturna, HRV media notturna, sonno, Readiness, scarto di temperatura | dal 2026-11-25 |
+| WHOOP (bracciale) | Recovery, HRV, FC a riposo, sonno, Strain | 2026-06-07 → 2026-11-24 |
 
 ## daily.json — una riga per giorno (2025-05-01 → oggi)
 La data è quella del risveglio: i valori notturni del 30/11 si riferiscono alla notte 29→30/11.
@@ -25,14 +26,16 @@ La data è quella del risveglio: i valori notturni del 30/11 si riferiscono alla
 | Campo | Unità | Significato |
 |---|---|---|
 | `date` | data | Giorno |
-| `resting_hr` | bpm | FC a riposo. Priorità: Oura (FC più bassa della notte) → Garmin (FC a riposo del giorno, solo se l'orologio era indossato di notte, 30–60 bpm) |
-| `hrv_ms` | ms | HRV notturna (RMSSD). Stessa priorità Oura → Garmin. I dispositivi misurano su finestre diverse: confrontare i valori solo all'interno della stessa fonte |
+| `resting_hr` | bpm | FC a riposo. Priorità: Oura (FC più bassa della notte) → Garmin (FC a riposo del giorno, solo se l'orologio era indossato di notte, 30–60 bpm) → WHOOP |
+| `hrv_ms` | ms | HRV notturna (RMSSD). Stessa priorità Oura → Garmin → WHOOP. I dispositivi misurano su finestre diverse: confrontare i valori solo all'interno della stessa fonte |
 | `ln_rmssd` | ln(ms) | Logaritmo naturale di `hrv_ms` (modello Plews/Buchheit) |
-| `sleep_score` | 0–100 | Punteggio sonno. Oura → Garmin |
-| `sleep_h`, `deep_h`, `rem_h` | ore | Sonno totale, profondo e REM della notte principale. Oura → Garmin, tutti dalla stessa fonte |
+| `sleep_score` | 0–100 | Punteggio sonno. Oura → Garmin (WHOOP non ha un punteggio equivalente) |
+| `sleep_h`, `deep_h`, `rem_h` | ore | Sonno totale, profondo (WHOOP: SWS), REM della notte principale. Oura → Garmin → WHOOP, tutti e tre dalla stessa fonte |
 | `body_battery` | 0–100 | Massimo giornaliero del Body Battery Garmin. Dal 2026-11-17 l'orologio non è indossato di notte, quindi il valore è meno significativo |
 | `oura_readiness` | 0–100 | Readiness Oura |
 | `oura_temp_dev` | °C | Scarto della temperatura cutanea notturna dalla norma personale Oura |
+| `whoop_recovery` | 0–100 | Recovery WHOOP |
+| `whoop_strain` | 0–21 | Strain giornaliero WHOOP (ciclo) |
 | `training_load` | a.u. | Somma del training load Garmin di tutte le attività del giorno |
 | `ctl` | a.u. | Chronic Training Load (fitness): EWMA a 42 giorni del training load, α = 1/42 (Banister) |
 | `atl` | a.u. | Acute Training Load (fatica): EWMA a 7 giorni, α = 1/7 |
@@ -41,7 +44,7 @@ La data è quella del risveglio: i valori notturni del 30/11 si riferiscono alla
 | `weight` | kg | Peso registrato su Garmin quel giorno, altrimenti `null` |
 | `anomaly_status` | OK / ATTENZIONE / ALLERTA | Esito del controllo mattutino del rilevatore di anomalie (regole sotto). `null` se manca la notte o se ci sono meno di 14 notti di baseline |
 | `anomaly_flags` | lista | Segnali scattati: `fc_riposo`, `hrv`, `temperatura` |
-| `source` | oggetto | Fonte effettiva di ogni metrica per quel giorno (`oura`, `garmin`, `computed_from_garmin_training_load`, `detector_rules_on_<fonte>`, oppure `null`) |
+| `source` | oggetto | Fonte effettiva di ogni metrica per quel giorno (`oura`, `garmin`, `whoop`, `computed_from_garmin_training_load`, `detector_rules_on_<fonte>`, oppure `null`) |
 
 ### Regole del rilevatore di anomalie (controllo mattutino)
 Baseline: le notti dei 60 giorni precedenti (Garmin + Oura; solo la fonte della notte se ne ha almeno 14).
@@ -50,7 +53,7 @@ Baseline: le notti dei 60 giorni precedenti (Garmin + Oura; solo la fonte della 
 - **Temperatura (solo Oura)**: ATTENZIONE se ≥ +0,5 °C, o ≥ +0,3 °C per 2 giorni. ALLERTA se ≥ +1,0 °C.
 - **Combinato**: ALLERTA con 2 o più segnali. L'esito è il peggiore tra i controlli.
 
-Fino al 2026-11-29 l'esito è ricalcolato a posteriori con le stesse regole introdotte quel giorno. È un indicatore di recupero, non una diagnosi medica.
+Fino al 2026-11-29 l'esito è ricalcolato a posteriori con le stesse regole introdotte quel giorno. È un indicatore di recupero, **non una diagnosi medica**: con dolore al petto, fiato corto, svenimento o palpitazioni a riposo si chiama il 118.
 
 ## runs.json — una riga per corsa (dal 2025-05-01)
 | Campo | Unità | Significato |
@@ -90,7 +93,7 @@ Data di riferimento dei dati, numero di righe, copertura per metrica (prima/ulti
 
 ## Limiti noti
 - Nessun ECG o intervallo RR: l'HRV è il valore notturno riassuntivo di ogni dispositivo.
-- Il cambio di dispositivo (Garmin → Oura) crea piccoli salti di livello in HRV e FC a riposo: vedi `source`.
+- I cambi di dispositivo (Garmin → WHOOP → Oura) creano piccoli salti di livello in HRV e FC a riposo: vedi `source`.
 - La baseline Oura è provvisoria fino a circa 14 notti (inizio dicembre 2026).
 - Le notti Oura del 26 e 27/11/2026 sono quasi identiche e potrebbero essere un duplicato lato Oura.
 - Il peso è registrato raramente.
