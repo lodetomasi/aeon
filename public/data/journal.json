@@ -93,6 +93,7 @@
     "note": "lnRMSSD 4,49, dentro la banda a 60 giorni (4,49–4,57), al limite inferiore. Media a 7 giorni 4,54. FC a riposo 41 bpm, +1,1 sulla media a 60 giorni (39,9). Temperatura +0,02 °C, nella norma. Sonno 6 h 38, punteggio 83, profondo 1 h 49, REM 1 h 40. Readiness 83. CTL 58,3. TSB +12,3. ACWR 0,66. Nessuna corsa dal 29 novembre.",
     "decision": "Corsa facile confermata: 6 km, FC 125–142 bpm, nessuna intensità.",
     "outcome": "Recupero ancora sotto il Giorno 1: FC a riposo 37→41 bpm, lnRMSSD 4,61→4,49. CTL 61,0→58,3. FC al passo media +4,9 bpm sull’atteso.",
+    "esito": "Il 2 dicembre la corsa facile prevista non è stata fatta. Il 3 dicembre al mattino la FC a riposo scende da 41 a 37 bpm, l’HRV sale da 89 a 97 ms (ln 4,49→4,58), il sonno passa da 6 h 38 a 9 h 58 (punteggio 83→94), readiness 83→92, Body Battery 100. La giornata senza corsa ha riportato FC a riposo e HRV ai valori del Giorno 1.",
     "consiglio": {
       "per": "2026-12-03",
       "cosa": "Domani: corsa facile.",
@@ -101,6 +102,25 @@
       "poi": [
         "4 dicembre: 5×3 min solo se lnRMSSD a 7 giorni ≥ 4,51 e TSB ≥ 0. Altrimenti 40 min facili con allunghi.",
         "6 dicembre: 12 km. Ultimi 3 km a FC 150–157 bpm."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "day": 7,
+    "status": "ALLERTA",
+    "title": "Recupero pieno, ma FC al passo +20,8 bpm.",
+    "note": "Mattino: FC a riposo 37 bpm, −3,0 sulla media a 60 giorni (40,0). lnRMSSD 4,58, al limite superiore della banda a 60 giorni (4,48–4,57). Media a 7 giorni 4,51. Temperatura +0,31 °C, nella norma. Sonno 9 h 58, punteggio 94, profondo 1 h 40, REM 2 h 44. Readiness 92. Body Battery 100. Corsa di oggi: 4,51 km a 5:49/km, FC media 136 bpm, massima 162. FC al passo +20,8 bpm sull’atteso (29,1 + 31,9 × v). Disaccoppiamento 8,4%. Zone: Z1 7 min, Z2 9 min, Z3 9 min, Z4 1 min. CTL 58,2. ATL 42,5. TSB +17,6. ACWR 0,76. Settimana a 4,5 km.",
+    "decision": "Allerta da FC al passo, non dal recupero notturno. Nessuna intensità finché lo scarto non rientra sotto +8 bpm.",
+    "outcome": "Recupero notturno tornato al Giorno 1: FC a riposo 37→37 bpm, lnRMSSD 4,61→4,58. CTL 61,0→58,2. FC al passo media dal Giorno 1 +10,2 bpm sull’atteso, in peggioramento.",
+    "consiglio": {
+      "per": "2026-12-04",
+      "cosa": "Domani: niente 5×3 min. Corsa facile.",
+      "target": "40 min. FC 125–142 bpm. Nessun allungo. Se la FC supera 143 bpm a passo facile, camminare fino al rientro.",
+      "perche": "FC al passo +20,8 bpm, sopra la soglia di allerta (+8). Disaccoppiamento 8,4%. Il criterio per i 5×3 min non è soddisfatto: lnRMSSD a 7 giorni 4,506, sotto 4,51. FC a riposo 37 bpm e HRV 97 ms indicano un recupero notturno pieno: lo scarto va verificato su una corsa facile prima di caricare.",
+      "poi": [
+        "6 dicembre: 12 km. Ultimi 3 km a FC 150–157 bpm solo se la FC al passo del 4 dicembre è sotto +8 bpm. Altrimenti 12 km tutti in Z2.",
+        "Settimana: volume sotto 45 km."
       ]
     }
   }
