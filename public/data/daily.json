@@ -25235,5 +25235,50 @@
    "whoop_recovery": null,
    "whoop_strain": null
   }
+ },
+ {
+  "date": "2026-12-04",
+  "resting_hr": 40.0,
+  "hrv_ms": 81.0,
+  "ln_rmssd": 4.394,
+  "sleep_score": 89.0,
+  "sleep_h": 7.85,
+  "deep_h": 1.79,
+  "rem_h": 1.72,
+  "body_battery": null,
+  "oura_readiness": 85.0,
+  "oura_temp_dev": 0.22,
+  "whoop_recovery": null,
+  "whoop_strain": null,
+  "training_load": 0.0,
+  "ctl": 56.8,
+  "atl": 36.4,
+  "tsb": 15.7,
+  "acwr": 0.615,
+  "weight": null,
+  "anomaly_status": "ATTENZIONE",
+  "anomaly_flags": [
+   "hrv"
+  ],
+  "source": {
+   "resting_hr": "oura",
+   "hrv_ms": "oura",
+   "ln_rmssd": "oura",
+   "sleep_h": "oura",
+   "deep_h": "oura",
+   "rem_h": "oura",
+   "sleep_score": "oura",
+   "body_battery": null,
+   "weight": null,
+   "ctl": "computed_from_garmin_training_load",
+   "atl": "computed_from_garmin_training_load",
+   "tsb": "computed_from_garmin_training_load",
+   "acwr": "computed_from_garmin_training_load",
+   "anomaly_status": "detector_rules_on_oura",
+   "oura_readiness": "oura",
+   "oura_temp_dev": "oura",
+   "whoop_recovery": null,
+   "whoop_strain": null
+  }
  }
 ]
