@@ -1723,19 +1723,19 @@
   "week_start": "2026-11-30",
   "week_end": "2026-12-06",
   "complete": false,
-  "days_covered": 5,
-  "runs": 1,
-  "km": 4.5,
-  "run_time_s": 1574,
-  "load": 53.4,
+  "days_covered": 6,
+  "runs": 2,
+  "km": 11.6,
+  "run_time_s": 3644,
+  "load": 176.3,
   "zones_s": {
-   "z1": 422,
-   "z2": 549,
-   "z3": 532,
-   "z4": 75,
-   "z5": 0
+   "z1": 610,
+   "z2": 1025,
+   "z3": 989,
+   "z4": 1001,
+   "z5": 39
   },
-  "runs_with_zones": 1,
+  "runs_with_zones": 2,
   "monotony": null,
   "strain": null
  }
