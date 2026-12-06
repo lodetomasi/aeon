@@ -1722,21 +1722,21 @@
   "iso_week": "2026-W49",
   "week_start": "2026-11-30",
   "week_end": "2026-12-06",
-  "complete": false,
-  "days_covered": 6,
-  "runs": 2,
-  "km": 11.6,
-  "run_time_s": 3644,
-  "load": 176.3,
+  "complete": true,
+  "days_covered": 7,
+  "runs": 3,
+  "km": 20.7,
+  "run_time_s": 6515,
+  "load": 281.0,
   "zones_s": {
-   "z1": 610,
-   "z2": 1025,
-   "z3": 989,
-   "z4": 1001,
-   "z5": 39
+   "z1": 1385,
+   "z2": 2461,
+   "z3": 1439,
+   "z4": 1112,
+   "z5": 142
   },
-  "runs_with_zones": 2,
-  "monotony": null,
-  "strain": null
+  "runs_with_zones": 3,
+  "monotony": 0.74,
+  "strain": 208.0
  }
 ]
