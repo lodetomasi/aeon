@@ -1744,13 +1744,19 @@
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "complete": false,
-  "days_covered": 1,
-  "runs": 0,
-  "km": 0.0,
-  "run_time_s": 0,
-  "load": 0.0,
-  "zones_s": null,
-  "runs_with_zones": 0,
+  "days_covered": 2,
+  "runs": 1,
+  "km": 9.1,
+  "run_time_s": 2622,
+  "load": 110.2,
+  "zones_s": {
+   "z1": 758,
+   "z2": 1023,
+   "z3": 393,
+   "z4": 157,
+   "z5": 296
+  },
+  "runs_with_zones": 1,
   "monotony": null,
   "strain": null
  }
