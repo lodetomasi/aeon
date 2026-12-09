@@ -4,59 +4,59 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-08"
+  "end": "2026-12-09"
  },
- "data_as_of": "2026-12-08",
+ "data_as_of": "2026-12-09",
  "counts": {
-  "daily": 587,
-  "runs": 496,
+  "daily": 588,
+  "runs": 497,
   "weekly": 85
  },
  "coverage_daily": {
   "resting_hr": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 561
+   "last": "2026-12-09",
+   "days": 562
   },
   "hrv_ms": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 560
+   "last": "2026-12-09",
+   "days": 561
   },
   "sleep_score": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 534
+   "last": "2026-12-09",
+   "days": 535
   },
   "sleep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 561
+   "last": "2026-12-09",
+   "days": 562
   },
   "deep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 561
+   "last": "2026-12-09",
+   "days": 562
   },
   "rem_h": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 555
+   "last": "2026-12-09",
+   "days": 556
   },
   "body_battery": {
    "first": "2025-05-01",
-   "last": "2026-12-07",
-   "days": 584
+   "last": "2026-12-09",
+   "days": 586
   },
   "oura_readiness": {
    "first": "2026-11-25",
-   "last": "2026-12-08",
-   "days": 14
+   "last": "2026-12-09",
+   "days": 15
   },
   "oura_temp_dev": {
    "first": "2026-11-25",
-   "last": "2026-12-08",
-   "days": 14
+   "last": "2026-12-09",
+   "days": 15
   },
   "whoop_recovery": {
    "first": "2026-06-18",
@@ -70,8 +70,8 @@
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 587
+   "last": "2026-12-09",
+   "days": 588
   },
   "weight": {
    "first": "2026-01-17",
@@ -80,14 +80,14 @@
   },
   "anomaly_status": {
    "first": "2025-05-01",
-   "last": "2026-12-08",
-   "days": 533
+   "last": "2026-12-09",
+   "days": 534
   }
  },
  "coverage_runs": {
-  "with_zones": 494,
-  "with_decoupling": 374,
-  "with_hr_vs_expected": 383,
+  "with_zones": 495,
+  "with_decoupling": 375,
+  "with_hr_vs_expected": 384,
   "without_stream": 2,
   "stream_without_detail_dates": [
    "2025-10-04"
@@ -96,22 +96,22 @@
  "source_counts": {
   "resting_hr": {
    "garmin": 520,
-   "oura": 14,
+   "oura": 15,
    "whoop": 27
   },
   "hrv_ms": {
    "garmin": 519,
-   "oura": 14,
+   "oura": 15,
    "whoop": 27
   },
   "sleep_h": {
    "garmin": 520,
-   "oura": 14,
+   "oura": 15,
    "whoop": 27
   },
   "sleep_score": {
    "garmin": 520,
-   "oura": 14
+   "oura": 15
   }
  },
  "refresh_errors": []

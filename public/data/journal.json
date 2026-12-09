@@ -210,6 +210,7 @@
     "note": "lnRMSSD 4,61, sopra la banda a 60 giorni (4,48–4,57). Media a 7 giorni 4,53. FC a riposo 38 bpm, −2,0 sulla media a 60 giorni (40,0). Temperatura +0,31 °C, nella norma. Sonno 8 h 26, punteggio 85, profondo 1 h 40, REM 1 h 49. Readiness 85. Body Battery non disponibile. CTL 62,5. ATL 67,7. TSB −15,0. ACWR 1,15. Corsa del 7 dicembre: 9,12 km a 4:48/km, FC al passo +0,7 bpm, disaccoppiamento 6,0%, 7 min 33 s in Z4–Z5. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 9,1 km.",
     "decision": "Corsa facile confermata: 8 km in Z2, FC 125–143 bpm, nessun allungo. Marcatori notturni pieni, ma TSB −15,0 dopo tre corse in tre giorni.",
     "outcome": "Recupero al livello del Giorno 1: FC a riposo 37→38 bpm, lnRMSSD 4,61→4,61. CTL 61,0→62,5. FC al passo media dal Giorno 1 +5,2 bpm sull’atteso, in miglioramento (era +6,0); ultime tre corse entro ±2 bpm.",
+    "esito": "L’8 dicembre la corsa facile è stata fatta, più corta del previsto: 6,22 km in 34 min 44 s a 5:35/km invece di 8 km, FC media 127 bpm, massima 154. FC al passo +1,8 bpm sull’atteso su 28 finestre, disaccoppiamento 3,3%. Zone: Z1 14 min 12 s, Z2 18 min 29 s, Z3 2 min 08 s, nessun minuto in Z4–Z5: indicazione di nessuna intensità rispettata. Carico 52,8. Il 9 dicembre al mattino lnRMSSD scende da 4,61 a 4,51, rientra in banda. FC a riposo stabile a 38 bpm. Sonno 7 h 37, punteggio 76. Readiness da 85 a 79. TSB da −15,0 a −11,5, ACWR 1,03. Il carico acuto cala senza costo sui marcatori; sonno più corto e meno profondo.",
     "consiglio": {
       "per": "2026-12-09",
       "cosa": "Domani: corsa facile o riposo.",
@@ -217,6 +218,25 @@
       "perche": "TSB −15,0 e ACWR 1,15 dopo progressione del 6 e 9 km del 7 con 7 min 33 s in Z4–Z5. lnRMSSD 4,61 sopra la banda, FC a riposo 38 bpm, temperatura nella norma. FC al passo delle ultime tre corse tra −2,8 e +0,7 bpm: la base facile regge, l’intensità aspetta che il TSB risalga.",
       "poi": [
         "10 dicembre: 5×3 min a FC 158–168 bpm solo se lnRMSSD è in banda e TSB ≥ −10. Altrimenti 40 min facili.",
+        "Settimana 7–13 dicembre: volume sotto 45 km."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "day": 13,
+    "status": "OK",
+    "title": "HRV in banda, TSB in risalita.",
+    "note": "lnRMSSD 4,51, dentro la banda a 60 giorni (4,48–4,57). Media a 7 giorni 4,53. FC a riposo 38 bpm, −2,0 sulla media a 60 giorni (40,0). Temperatura +0,07 °C, nella norma. Sonno 7 h 37, punteggio 76, profondo 1 h 22, REM 1 h 44. Readiness 79. Body Battery 76. CTL 62,2. ATL 64,5. TSB −11,5. ACWR 1,03. Corsa dell’8 dicembre: 6,22 km a 5:35/km, FC al passo +1,8 bpm, disaccoppiamento 3,3%, nessun minuto in Z4–Z5. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 15,3 km.",
+    "decision": "Corsa facile confermata: 40 min in Z1–Z2, FC sotto 143 bpm, nessun allungo. lnRMSSD 4,51 sopra la soglia di 4,48 e FC a riposo 38 bpm, sotto 45: nessuna condizione per il riposo. Sonno più corto (punteggio 76) e TSB ancora −11,5: niente intensità oggi.",
+    "outcome": "Recupero vicino al Giorno 1: FC a riposo 37→38 bpm, lnRMSSD 4,61→4,51. CTL 61,0→62,2. FC al passo media dal Giorno 1 +4,8 bpm sull’atteso, in miglioramento (era +5,2); ultime quattro corse entro ±3 bpm.",
+    "consiglio": {
+      "per": "2026-12-10",
+      "cosa": "Domani: ripetute brevi, se le condizioni sono soddisfatte.",
+      "target": "5×3 min a FC 158–168 bpm (Z4), recupero 2 min in Z1, riscaldamento e defaticamento 15 min in Z1–Z2. Solo se al mattino lnRMSSD è in banda (≥ 4,48) e TSB ≥ −10. Altrimenti 40 min facili in Z1–Z2, FC sotto 143 bpm.",
+      "perche": "Ultima seduta in Z4 il 4 dicembre. TSB −11,5 e in risalita da −15,0; con 40 min facili oggi dovrebbe avvicinarsi a −10. lnRMSSD 4,51 in banda, FC a riposo 38 bpm, temperatura nella norma. FC al passo delle ultime quattro corse tra −2,8 e +1,8 bpm: la base facile regge. Settimana a 15,3 km, ampio margine sotto 45 km.",
+      "poi": [
+        "Dopo le ripetute: 11 dicembre facile 40 min in Z1–Z2.",
         "Settimana 7–13 dicembre: volume sotto 45 km."
       ]
     }
