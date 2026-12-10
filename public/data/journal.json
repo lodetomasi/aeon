@@ -230,6 +230,7 @@
     "note": "lnRMSSD 4,51, dentro la banda a 60 giorni (4,48–4,57). Media a 7 giorni 4,53. FC a riposo 38 bpm, −2,0 sulla media a 60 giorni (40,0). Temperatura +0,07 °C, nella norma. Sonno 7 h 37, punteggio 76, profondo 1 h 22, REM 1 h 44. Readiness 79. Body Battery 76. CTL 62,2. ATL 64,5. TSB −11,5. ACWR 1,03. Corsa dell’8 dicembre: 6,22 km a 5:35/km, FC al passo +1,8 bpm, disaccoppiamento 3,3%, nessun minuto in Z4–Z5. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 15,3 km.",
     "decision": "Corsa facile confermata: 40 min in Z1–Z2, FC sotto 143 bpm, nessun allungo. lnRMSSD 4,51 sopra la soglia di 4,48 e FC a riposo 38 bpm, sotto 45: nessuna condizione per il riposo. Sonno più corto (punteggio 76) e TSB ancora −11,5: niente intensità oggi.",
     "outcome": "Recupero vicino al Giorno 1: FC a riposo 37→38 bpm, lnRMSSD 4,61→4,51. CTL 61,0→62,2. FC al passo media dal Giorno 1 +4,8 bpm sull’atteso, in miglioramento (era +5,2); ultime quattro corse entro ±3 bpm.",
+    "esito": "Il 9 dicembre nessuna corsa registrata, carico 0: la corsa facile di 40 min non è stata fatta. Il 10 dicembre al mattino lnRMSSD da 4,51 a 4,50, in banda. FC a riposo da 38 a 37 bpm. Sonno 7 h 19, punteggio da 76 a 87, profondo 1 h 39. Readiness da 79 a 86. Body Battery da 76 a 92. TSB da −11,5 a −2,3, ACWR da 1,03 a 0,86. Il giorno senza corsa ha riportato il TSB sopra −10 senza costo sui marcatori: le condizioni per le ripetute sono soddisfatte.",
     "consiglio": {
       "per": "2026-12-10",
       "cosa": "Domani: ripetute brevi, se le condizioni sono soddisfatte.",
@@ -237,6 +238,25 @@
       "perche": "Ultima seduta in Z4 il 4 dicembre. TSB −11,5 e in risalita da −15,0; con 40 min facili oggi dovrebbe avvicinarsi a −10. lnRMSSD 4,51 in banda, FC a riposo 38 bpm, temperatura nella norma. FC al passo delle ultime quattro corse tra −2,8 e +1,8 bpm: la base facile regge. Settimana a 15,3 km, ampio margine sotto 45 km.",
       "poi": [
         "Dopo le ripetute: 11 dicembre facile 40 min in Z1–Z2.",
+        "Settimana 7–13 dicembre: volume sotto 45 km."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "day": 14,
+    "status": "OK",
+    "title": "TSB sopra −10: via libera alle ripetute.",
+    "note": "lnRMSSD 4,50, dentro la banda a 60 giorni (4,48–4,57). Media a 7 giorni 4,52. FC a riposo 37 bpm, −3,0 sulla media a 60 giorni (40,0). Temperatura +0,15 °C, nella norma. Sonno 7 h 19, punteggio 87, profondo 1 h 39, REM 1 h 30. Readiness 86. Body Battery 92. CTL 60,9. ATL 56,5. TSB −2,3. ACWR 0,86. Nessuna corsa il 9 dicembre. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 15,3 km.",
+    "decision": "Ripetute confermate: 5×3 min a FC 158–168 bpm (Z4), recupero 2 min in Z1, riscaldamento e defaticamento 15 min in Z1–Z2. Entrambe le condizioni del piano sono soddisfatte: lnRMSSD 4,50 ≥ 4,48 e TSB −2,3 ≥ −10.",
+    "outcome": "Recupero al livello del Giorno 1: FC a riposo 37→37 bpm, lnRMSSD 4,61→4,50. CTL 61,0→60,9. FC al passo media dal Giorno 1 +4,8 bpm sull’atteso, stabile; ultime quattro corse entro ±3 bpm.",
+    "consiglio": {
+      "per": "2026-12-11",
+      "cosa": "Domani: corsa facile.",
+      "target": "40 min in Z1–Z2, FC sotto 143 bpm, nessun allungo. Se le ripetute di oggi non vengono fatte, si spostano a domani con le stesse condizioni (lnRMSSD ≥ 4,48, TSB ≥ −10).",
+      "perche": "Dopo una seduta in Z4 il giorno successivo resta facile. lnRMSSD 4,50 in banda, FC a riposo 37 bpm, temperatura nella norma. TSB −2,3 e ACWR 0,86: margine di carico per il weekend. Settimana a 15,3 km, ampio margine sotto 45 km.",
+      "poi": [
+        "Weekend 12–13 dicembre: corsa più corta sabato, più lunga domenica, solo se lnRMSSD resta in banda e TSB ≥ −10. Altrimenti tutto in Z2.",
         "Settimana 7–13 dicembre: volume sotto 45 km."
       ]
     }

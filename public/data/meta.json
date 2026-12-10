@@ -4,59 +4,59 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-09"
+  "end": "2026-12-10"
  },
- "data_as_of": "2026-12-09",
+ "data_as_of": "2026-12-10",
  "counts": {
-  "daily": 588,
+  "daily": 589,
   "runs": 497,
   "weekly": 85
  },
  "coverage_daily": {
   "resting_hr": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 562
+   "last": "2026-12-10",
+   "days": 563
   },
   "hrv_ms": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 561
+   "last": "2026-12-10",
+   "days": 562
   },
   "sleep_score": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 535
+   "last": "2026-12-10",
+   "days": 536
   },
   "sleep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 562
+   "last": "2026-12-10",
+   "days": 563
   },
   "deep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 562
+   "last": "2026-12-10",
+   "days": 563
   },
   "rem_h": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 556
+   "last": "2026-12-10",
+   "days": 557
   },
   "body_battery": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 586
+   "last": "2026-12-10",
+   "days": 587
   },
   "oura_readiness": {
    "first": "2026-11-25",
-   "last": "2026-12-09",
-   "days": 15
+   "last": "2026-12-10",
+   "days": 16
   },
   "oura_temp_dev": {
    "first": "2026-11-25",
-   "last": "2026-12-09",
-   "days": 15
+   "last": "2026-12-10",
+   "days": 16
   },
   "whoop_recovery": {
    "first": "2026-06-18",
@@ -70,8 +70,8 @@
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 588
+   "last": "2026-12-10",
+   "days": 589
   },
   "weight": {
    "first": "2026-01-17",
@@ -80,8 +80,8 @@
   },
   "anomaly_status": {
    "first": "2025-05-01",
-   "last": "2026-12-09",
-   "days": 534
+   "last": "2026-12-10",
+   "days": 535
   }
  },
  "coverage_runs": {
@@ -96,22 +96,22 @@
  "source_counts": {
   "resting_hr": {
    "garmin": 520,
-   "oura": 15,
+   "oura": 16,
    "whoop": 27
   },
   "hrv_ms": {
    "garmin": 519,
-   "oura": 15,
+   "oura": 16,
    "whoop": 27
   },
   "sleep_h": {
    "garmin": 520,
-   "oura": 15,
+   "oura": 16,
    "whoop": 27
   },
   "sleep_score": {
    "garmin": 520,
-   "oura": 15
+   "oura": 16
   }
  },
  "refresh_errors": []
