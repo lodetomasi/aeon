@@ -1744,7 +1744,7 @@
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
   "complete": false,
-  "days_covered": 4,
+  "days_covered": 5,
   "runs": 2,
   "km": 15.3,
   "run_time_s": 4706,

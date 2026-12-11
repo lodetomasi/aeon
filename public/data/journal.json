@@ -250,6 +250,7 @@
     "note": "lnRMSSD 4,50, dentro la banda a 60 giorni (4,48–4,57). Media a 7 giorni 4,52. FC a riposo 37 bpm, −3,0 sulla media a 60 giorni (40,0). Temperatura +0,15 °C, nella norma. Sonno 7 h 19, punteggio 87, profondo 1 h 39, REM 1 h 30. Readiness 86. Body Battery 92. CTL 60,9. ATL 56,5. TSB −2,3. ACWR 0,86. Nessuna corsa il 9 dicembre. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 15,3 km.",
     "decision": "Ripetute confermate: 5×3 min a FC 158–168 bpm (Z4), recupero 2 min in Z1, riscaldamento e defaticamento 15 min in Z1–Z2. Entrambe le condizioni del piano sono soddisfatte: lnRMSSD 4,50 ≥ 4,48 e TSB −2,3 ≥ −10.",
     "outcome": "Recupero al livello del Giorno 1: FC a riposo 37→37 bpm, lnRMSSD 4,61→4,50. CTL 61,0→60,9. FC al passo media dal Giorno 1 +4,8 bpm sull’atteso, stabile; ultime quattro corse entro ±3 bpm.",
+    "esito": "Il 10 dicembre, come da piano concordato, al posto delle ripetute è stato fatto il kettlebell al mattino: 31 min, FC media 100 bpm, carico 8,2. Nessuna corsa. L’11 dicembre al mattino lnRMSSD sale da 4,50 a 4,60, sopra la banda. FC a riposo stabile a 37 bpm. Sonno da 7 h 19 a 5 h 27, punteggio 87→72, profondo 1 h 28, REM 1 h 28. Readiness da 86 a 72. TSB da −2,3 a +4,5, ACWR da 0,86 a 0,69. Il giorno di forza leggera ha portato il TSB sopra zero senza costo su HRV e FC a riposo; il calo di readiness viene dalla notte corta.",
     "consiglio": {
       "per": "2026-12-11",
       "cosa": "Domani: corsa facile.",
@@ -257,6 +258,25 @@
       "perche": "Dopo una seduta in Z4 il giorno successivo resta facile. lnRMSSD 4,50 in banda, FC a riposo 37 bpm, temperatura nella norma. TSB −2,3 e ACWR 0,86: margine di carico per il weekend. Settimana a 15,3 km, ampio margine sotto 45 km.",
       "poi": [
         "Weekend 12–13 dicembre: corsa più corta sabato, più lunga domenica, solo se lnRMSSD resta in banda e TSB ≥ −10. Altrimenti tutto in Z2.",
+        "Settimana 7–13 dicembre: volume sotto 45 km."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "day": 15,
+    "status": "OK",
+    "title": "TSB positivo, HRV in banda: 10×1′ confermata.",
+    "note": "lnRMSSD 4,60 (HRV 99 ms), sopra la banda a 60 giorni (4,49–4,57). Media a 7 giorni 4,55, in banda. FC a riposo 37 bpm, −3,0 sulla media a 60 giorni (40,0). Temperatura −0,21 °C, nella norma. Sonno 5 h 27, punteggio 72, profondo 1 h 28, REM 1 h 28, 2 h 18 sotto la media di 14 notti (7 h 45). Readiness 72. Body Battery non disponibile. CTL 59,5. ATL 48,4. TSB +4,5. ACWR 0,69. Kettlebell del 10 dicembre: 31 min, carico 8,2. Nessuna corsa dall’8 dicembre. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 15,3 km.",
+    "decision": "10×1′ confermata, come da rotazione del venerdì. Entrambe le condizioni sono soddisfatte: lnRMSSD a 7 giorni 4,55 in banda e TSB +4,5 ≥ 0. L’unico dato in calo è la notte corta; HRV e FC a riposo non mostrano costi.",
+    "outcome": "Recupero al livello del Giorno 1: FC a riposo 37→37 bpm, lnRMSSD 4,61→4,60. CTL 61,0→59,5. FC al passo media dal Giorno 1 +4,8 bpm sull’atteso, stabile; ultime quattro corse entro ±3 bpm.",
+    "consiglio": {
+      "per": "2026-12-12",
+      "cosa": "Domani: lungo.",
+      "target": "Circa 13 km in Z2, FC 125–143 bpm.",
+      "perche": "Sabato da piano è il lungo. Dopo la 10×1′ il giorno successivo resta aerobico. TSB +4,5 e ACWR 0,69: margine di carico. lnRMSSD 4,60, FC a riposo 37 bpm, temperatura nella norma. FC al passo delle ultime quattro corse tra −2,8 e +1,8 bpm. Settimana a 15,3 km prima di oggi: con 10×1′, lungo e lungo corto resta sotto 45 km.",
+      "poi": [
+        "13 dicembre: lungo corto, circa 9 km in Z2.",
         "Settimana 7–13 dicembre: volume sotto 45 km."
       ]
     }

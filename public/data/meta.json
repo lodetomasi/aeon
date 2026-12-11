@@ -4,11 +4,11 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-10"
+  "end": "2026-12-11"
  },
- "data_as_of": "2026-12-10",
+ "data_as_of": "2026-12-11",
  "counts": {
-  "daily": 589,
+  "daily": 590,
   "runs": 497,
   "weekly": 85
  },
@@ -70,8 +70,8 @@
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-10",
-   "days": 589
+   "last": "2026-12-11",
+   "days": 590
   },
   "weight": {
    "first": "2026-01-17",

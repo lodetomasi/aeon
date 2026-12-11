@@ -25538,5 +25538,48 @@
    "whoop_recovery": null,
    "whoop_strain": null
   }
+ },
+ {
+  "date": "2026-12-11",
+  "resting_hr": null,
+  "hrv_ms": null,
+  "ln_rmssd": null,
+  "sleep_score": null,
+  "sleep_h": null,
+  "deep_h": null,
+  "rem_h": null,
+  "body_battery": null,
+  "oura_readiness": null,
+  "oura_temp_dev": null,
+  "whoop_recovery": null,
+  "whoop_strain": null,
+  "training_load": 0.0,
+  "ctl": 59.5,
+  "atl": 48.4,
+  "tsb": 4.5,
+  "acwr": 0.692,
+  "weight": null,
+  "anomaly_status": null,
+  "anomaly_flags": null,
+  "source": {
+   "resting_hr": null,
+   "hrv_ms": null,
+   "ln_rmssd": null,
+   "sleep_h": null,
+   "deep_h": null,
+   "rem_h": null,
+   "sleep_score": null,
+   "body_battery": null,
+   "weight": null,
+   "ctl": "computed_from_garmin_training_load",
+   "atl": "computed_from_garmin_training_load",
+   "tsb": "computed_from_garmin_training_load",
+   "acwr": "computed_from_garmin_training_load",
+   "anomaly_status": null,
+   "oura_readiness": null,
+   "oura_temp_dev": null,
+   "whoop_recovery": null,
+   "whoop_strain": null
+  }
  }
 ]
