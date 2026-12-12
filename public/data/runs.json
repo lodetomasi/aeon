@@ -11914,5 +11914,29 @@
    "z5": 0
   },
   "zones_source": "stream_hr_1s_calibrated_zones"
+ },
+ {
+  "run_id": "2026-12-11-1",
+  "date": "2026-12-11",
+  "session_type": "intervals",
+  "treadmill": false,
+  "distance_km": 6.4,
+  "duration_s": 2027.0,
+  "pace_s_per_km": 317.0,
+  "avg_hr": 143.0,
+  "max_hr": 170.0,
+  "training_load": 94.3,
+  "hr_vs_expected_bpm": null,
+  "hr_vs_expected_windows": 2,
+  "decoupling_pct": 4.3,
+  "decoupling_applies": false,
+  "zones_s": {
+   "z1": 312,
+   "z2": 619,
+   "z3": 714,
+   "z4": 380,
+   "z5": 8
+  },
+  "zones_source": "stream_hr_1s_calibrated_zones"
  }
 ]
