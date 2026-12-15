@@ -1743,20 +1743,41 @@
   "iso_week": "2026-W50",
   "week_start": "2026-12-07",
   "week_end": "2026-12-13",
-  "complete": false,
-  "days_covered": 6,
-  "runs": 3,
-  "km": 21.7,
-  "run_time_s": 6733,
-  "load": 265.5,
+  "complete": true,
+  "days_covered": 7,
+  "runs": 4,
+  "km": 38.0,
+  "run_time_s": 11396,
+  "load": 488.0,
   "zones_s": {
-   "z1": 1922,
-   "z2": 2751,
-   "z3": 1235,
-   "z4": 537,
-   "z5": 304
+   "z1": 2235,
+   "z2": 3599,
+   "z3": 3500,
+   "z4": 1718,
+   "z5": 378
   },
-  "runs_with_zones": 3,
+  "runs_with_zones": 4,
+  "monotony": 0.86,
+  "strain": 420.0
+ },
+ {
+  "iso_week": "2026-W51",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "complete": false,
+  "days_covered": 2,
+  "runs": 1,
+  "km": 6.0,
+  "run_time_s": 2044,
+  "load": 43.0,
+  "zones_s": {
+   "z1": 1043,
+   "z2": 1005,
+   "z3": 0,
+   "z4": 0,
+   "z5": 0
+  },
+  "runs_with_zones": 1,
   "monotony": null,
   "strain": null
  }

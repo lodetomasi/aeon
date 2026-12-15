@@ -290,6 +290,7 @@
     "note": "lnRMSSD 4,56 (HRV 96 ms), al limite superiore della banda a 60 giorni (4,48–4,56). Media a 7 giorni 4,56, in banda. FC a riposo 37 bpm, −2,9 sulla media a 60 giorni (39,9). Temperatura −0,30 °C, nella norma. Sonno 8 h 37, punteggio 89, profondo 1 h 33, REM 1 h 31, 52 min sopra la media di 14 notti (7 h 45). Readiness 87. Body Battery 75. CTL 60,3. ATL 53,0. TSB −0,1. ACWR 0,81. 10×1′ dell’11 dicembre: 6,4 km, FC media 143 bpm, carico 94,3. Nessuna corsa registrata oggi al momento dell’aggiornamento. Settimana 7–13 dicembre a 21,7 km.",
     "decision": "Lungo come da piano del sabato: circa 13 km in Z2, FC 125–143 bpm. HRV in banda, FC a riposo 3 bpm sotto la media, temperatura nella norma, TSB −0,1 e ACWR 0,81: nessun segnale contrario.",
     "outcome": "Recupero al livello del Giorno 1: FC a riposo 37→37 bpm, lnRMSSD 4,61→4,56. CTL 61,0→60,3. FC al passo media dal Giorno 1 +4,8 bpm sull’atteso, stabile; ultime quattro corse misurabili entro ±3 bpm.",
+    "esito": "Il lungo del 12 dicembre è stato fatto più lungo e più intenso del previsto: 16,3 km in 1 h 17′43″ a 4′47″/km, FC media 149 bpm, massima 181, carico 222,5. Tempo in Z3 37 min 45, Z4 19 min 41, Z2 solo 14 min 08. FC al passo +10,0 bpm sull’atteso, sopra la soglia di +8. Il 13 dicembre al mattino lnRMSSD 4,56→4,51, ancora in banda; FC a riposo 37→40 bpm; sonno 7 h 07, punteggio 81; readiness 87→83; Body Battery 51; TSB da −0,1 a −19,3. Il lungo corto del 13 dicembre non è stato registrato. Il 14 dicembre recupero completo: lnRMSSD 4,65, FC a riposo 37 bpm, sonno 8 h 42, readiness 95. Settimana 7–13 dicembre chiusa a 38,0 km in 4 corse, sotto i 45 km. Il lungo in Z3–Z4 è costato un calo di HRV e +3 bpm a riposo per un giorno, riassorbiti in 48 ore.",
     "consiglio": {
       "per": "2026-12-13",
       "cosa": "Domani: lungo corto.",
@@ -299,6 +300,27 @@
         "14 dicembre: palestra.",
         "15 dicembre: corsa facile in Z1–Z2.",
         "18 dicembre: ripetute 4×3′ se lnRMSSD a 7 giorni in banda e TSB ≥ 0."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "day": 19,
+    "status": "OK",
+    "title": "HRV sopra la banda, corsa facile già fatta in Z1–Z2.",
+    "note": "lnRMSSD 4,58 (HRV 97 ms), sopra la banda a 60 giorni (4,48–4,56). Media a 7 giorni 4,56, in banda. FC a riposo 39 bpm, −0,9 sulla media a 60 giorni (39,9). Temperatura +0,25 °C, nella norma. Sonno 7 h 53, punteggio 91, profondo 1 h 48, REM 1 h 38, 10 min sopra la media di 14 notti (7 h 43). Readiness 88. Body Battery 82. CTL 62,5. ATL 62,7. TSB −0,2. ACWR 0,93. Nessuna corsa il 13 e il 14 dicembre. Corsa di oggi al mattino: 6,0 km in 34 min 04 a 5′43″/km, FC media 124 bpm, massima 142, Z1 17 min 23, Z2 16 min 45, niente sopra Z2. FC al passo +1,3 bpm sull’atteso, disaccoppiamento −2,1%. Carico 40,3. Settimana 14–20 dicembre a 6,0 km.",
+    "decision": "Corsa facile come da piano del martedì, già fatta al mattino e rimasta interamente in Z1–Z2. HRV sopra la banda, FC a riposo sotto la media, temperatura nella norma e TSB −0,2: nessun segnale contrario.",
+    "outcome": "Recupero vicino al Giorno 1: FC a riposo 37→39 bpm, lnRMSSD 4,61→4,58. CTL 61,0→62,5. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; corsa di oggi +1,3, lungo del 12 dicembre +10,0.",
+    "consiglio": {
+      "per": "2026-12-16",
+      "cosa": "Domani: palestra.",
+      "target": "Seduta di forza come da piano del mercoledì.",
+      "perche": "Mercoledì da piano è palestra. lnRMSSD 4,58 sopra la banda, FC a riposo 39 bpm, temperatura nella norma. TSB −0,2 e ACWR 0,93: carico sotto controllo. Settimana a 6,0 km, ampio margine sotto 45 km.",
+      "poi": [
+        "17 dicembre: riposo.",
+        "18 dicembre: ripetute 4×3′ se lnRMSSD a 7 giorni in banda e TSB ≥ 0, altrimenti corsa facile Z1–Z2.",
+        "19 dicembre: lungo, circa 13 km in Z2, FC 125–143 bpm: il lungo del 12 dicembre è finito per metà in Z3–Z4.",
+        "20 dicembre: lungo corto, circa 9 km in Z2."
       ]
     }
   }
