@@ -1765,11 +1765,11 @@
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
   "complete": false,
-  "days_covered": 2,
+  "days_covered": 3,
   "runs": 1,
   "km": 6.0,
   "run_time_s": 2044,
-  "load": 43.0,
+  "load": 47.3,
   "zones_s": {
    "z1": 1043,
    "z2": 1005,
