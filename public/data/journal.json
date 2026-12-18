@@ -354,6 +354,7 @@
     "note": "lnRMSSD 4,51 (HRV 91 ms), dentro la banda a 60 giorni (4,48–4,56), in calo da 4,64. Media a 7 giorni 4,58, sopra la banda. FC a riposo 38 bpm, −1,8 sulla media a 60 giorni (39,8). Temperatura −0,45 °C, nessun segnale di rialzo. Sonno 6 h 17, punteggio 75, profondo 1 h 57, REM 57 min: la notte più corta della settimana, sotto il fabbisogno Garmin di 7 h 50. Readiness 83. Body Battery 91. CTL 59,2. ATL 44,2. TSB +9,0. ACWR 0,58. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
     "decision": "Riposo come da piano del giovedì, prima delle ripetute di venerdì. HRV in banda, FC a riposo sotto la media, temperatura nella norma: nessun segnale contrario; unico punto debole la notte corta.",
     "outcome": "Fitness in leggero calo dal Giorno 1 con lo scarico: CTL 61,0→59,2. FC a riposo 37→38 bpm, lnRMSSD 4,61→4,51. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "esito": "Riposo rispettato (carico 0) e notte recuperata (sonno 6 h 17→8 h 02, punteggio 75→85). Il 18 dicembre al mattino lnRMSSD 4,51→4,56 (HRV 91→96 ms), al limite superiore della banda; FC a riposo 38→37 bpm; temperatura −0,45→+0,14 °C; readiness 83→89; TSB da +9,0 a +15,0; ACWR 0,58→0,47. Nonostante i parametri in ordine, Lorenzo ha riferito stanchezza soggettiva e ha spostato le ripetute 4×3′ a domenica 20 dicembre.",
     "consiglio": {
       "per": "2026-12-18",
       "cosa": "Domani: ripetute 4×3′.",
@@ -362,6 +363,25 @@
       "poi": [
         "19 dicembre: lungo, circa 13 km in Z2, FC 125–143 bpm.",
         "20 dicembre: lungo corto, circa 9 km in Z2."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "day": 22,
+    "status": "OK",
+    "title": "Sonno recuperato e HRV in risalita, ma ripetute spostate per stanchezza soggettiva.",
+    "note": "lnRMSSD 4,56 (HRV 96 ms), al limite superiore della banda a 60 giorni (4,48–4,56), in risalita da 4,51. Media a 7 giorni 4,57, sopra la banda. FC a riposo 37 bpm, −2,7 sulla media a 60 giorni (39,7). Temperatura +0,14 °C (ieri −0,45), nella norma. Sonno 8 h 02, punteggio 85, profondo 1 h 31, REM 1 h 26: 20 min sopra la media di 14 notti (7 h 42) e pieno recupero dopo la notte corta di ieri. Readiness 89. Body Battery non ancora sincronizzata su Garmin. CTL 57,8. ATL 37,9. TSB +15,0. ACWR 0,47. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
+    "decision": "Riposo su richiesta di Lorenzo per stanchezza soggettiva, con le ripetute VO2max 4×3′ spostate a domenica 20 dicembre. I parametri fisiologici erano favorevoli (lnRMSSD a 7 giorni 4,57 sopra la banda, FC a riposo 37 bpm, TSB +15,0, 8 h di sonno), ma nella settimana di scarico assecondare la percezione individuale preserva la qualità della seduta di domenica.",
+    "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→57,8, con forma molto positiva (TSB +15,0). FC a riposo 37→37 bpm, lnRMSSD 4,61→4,56. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "consiglio": {
+      "per": "2026-12-19",
+      "cosa": "Domani: lungo da 10 km in Z2.",
+      "target": "10 km in Z2, FC 125–143 bpm, senza sforare in Z3 per arrivare fresco al 4×3′ di domenica.",
+      "perche": "Sabato nella settimana di scarico resta il lungo facile da 10 km, prima delle ripetute 4×3′ spostate a domenica 20 dicembre. ACWR 0,47, TSB +15,0 e settimana a 6,0 km: ampio margine sotto il tetto di 45 km.",
+      "poi": [
+        "20 dicembre: ripetute VO2max 4×3′ (spostate da venerdì 18) in Z4–Z5 (FC ≥ 158 bpm nella seconda metà di ogni ripetuta), se lnRMSSD a 7 giorni resta in banda e TSB ≥ 0.",
+        "21 dicembre: corsa facile e palestra come da piano del lunedì."
       ]
     }
   }
