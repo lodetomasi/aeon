@@ -374,6 +374,7 @@
     "note": "lnRMSSD 4,56 (HRV 96 ms), al limite superiore della banda a 60 giorni (4,48–4,56), in risalita da 4,51. Media a 7 giorni 4,57, sopra la banda. FC a riposo 37 bpm, −2,7 sulla media a 60 giorni (39,7). Temperatura +0,14 °C (ieri −0,45), nella norma. Sonno 8 h 02, punteggio 85, profondo 1 h 31, REM 1 h 26: 20 min sopra la media di 14 notti (7 h 42) e pieno recupero dopo la notte corta di ieri. Readiness 89. Body Battery non ancora sincronizzata su Garmin. CTL 57,8. ATL 37,9. TSB +15,0. ACWR 0,47. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
     "decision": "Riposo su richiesta di Lorenzo per stanchezza soggettiva, con le ripetute VO2max 4×3′ spostate a domenica 20 dicembre. I parametri fisiologici erano favorevoli (lnRMSSD a 7 giorni 4,57 sopra la banda, FC a riposo 37 bpm, TSB +15,0, 8 h di sonno), ma nella settimana di scarico assecondare la percezione individuale preserva la qualità della seduta di domenica.",
     "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→57,8, con forma molto positiva (TSB +15,0). FC a riposo 37→37 bpm, lnRMSSD 4,61→4,56. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "esito": "Riposo rispettato (carico allenamento 0), con carico acuto ulteriormente in calo: CTL 57,8→56,4, ATL 37,9→32,5, TSB +15,0→+19,9, ACWR 0,47→0,38. Sul fronte quotidiano Oura ha comunque registrato una giornata impegnativa (14.215 passi e 435 minuti di stress alto). I dati fisiologici della notte 18→19 dicembre (HRV, FC a riposo, temperatura, sonno) non erano ancora sincronizzati al mattino del 19, quindi l’effetto sul recupero notturno resta da verificare alla sincronizzazione.",
     "consiglio": {
       "per": "2026-12-19",
       "cosa": "Domani: lungo da 10 km in Z2.",
@@ -382,6 +383,25 @@
       "poi": [
         "20 dicembre: ripetute VO2max 4×3′ (spostate da venerdì 18) in Z4–Z5 (FC ≥ 158 bpm nella seconda metà di ogni ripetuta), se lnRMSSD a 7 giorni resta in banda e TSB ≥ 0.",
         "21 dicembre: corsa facile e palestra come da piano del lunedì."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "day": 23,
+    "status": "OK",
+    "title": "Dati notturni non ancora sincronizzati, carico in pieno scarico prima del lungo.",
+    "note": "Dati della notte 18→19 dicembre non ancora sincronizzati né da Oura né da Garmin al momento dell’aggiornamento (ultimo dato notturno Oura: 18 dicembre con lnRMSSD 4,56 / HRV 96 ms, FC a riposo 37 bpm, temperatura +0,14 °C, sonno 8 h 02, readiness 89; ultimo dato notturno Garmin: 17 dicembre). Sui dati disponibili non scatta alcun allarme: media a 7 giorni di lnRMSSD 4,57 (sopra la banda a 60 giorni 4,48–4,56) e media FC a riposo a 60 giorni 39,7 bpm. Nella giornata di ieri Oura ha segnalato 14.215 passi e 435 min di stress alto. CTL 56,4. ATL 32,5. TSB +19,9. ACWR 0,38. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
+    "decision": "Confermato il lungo facile da 10 km in Z2 (FC 125–143 bpm) previsto nella settimana di scarico. I parametri di carico sono ampiamente favorevoli (TSB +19,9, ACWR 0,38, settimana a 6,0 km) e non ci sono segnali contrari, ma vista l’assenza dei dati notturni e lo stress diurno di ieri (435 min) è opportuno restare rigorosamente in Z2 senza sforare in Z3, verificando HRV e FC a riposo appena i dispositivi sincronizzano per arrivare fresco al 4×3′ di domani.",
+    "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→56,4, con forma molto positiva (TSB +19,9). Ultimi dati fisiologici (18 dic): FC a riposo 37→37 bpm, lnRMSSD 4,61→4,56. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "consiglio": {
+      "per": "2026-12-20",
+      "cosa": "Domani: ripetute VO2max 4×3′ (spostate da venerdì 18).",
+      "target": "4×3′ in Z4–Z5 (FC ≥ 158 bpm nella seconda metà di ogni ripetuta), recuperi di corsa facile, riscaldamento e defaticamento in Z1–Z2; in alternativa corsa facile Z1–Z2 se i dati di domani mattina non confermano il via libera.",
+      "perche": "Seduta VO2max spostata a domenica 20 dicembre al posto del lungo corto da 9 km. Il carico è favorevole (TSB +19,9, ACWR 0,38, settimana a 6,0 km prima del lungo di oggi, ampio margine sotto 45 km) e la media a 7 giorni di lnRMSSD sui dati disponibili è 4,57 (sopra la banda 4,48–4,56). Conferma subordinata alla sincronizzazione di Oura e Garmin domattina (lnRMSSD a 7 giorni in banda e TSB ≥ 0).",
+      "poi": [
+        "21 dicembre: palestra come da piano del lunedì.",
+        "22 dicembre: corsa facile in Z1–Z2 (FC < 144 bpm)."
       ]
     }
   }
