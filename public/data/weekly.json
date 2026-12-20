@@ -1764,12 +1764,12 @@
   "iso_week": "2026-W51",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "complete": false,
-  "days_covered": 6,
+  "complete": true,
+  "days_covered": 7,
   "runs": 1,
   "km": 6.0,
   "run_time_s": 2044,
-  "load": 47.3,
+  "load": 136.9,
   "zones_s": {
    "z1": 1043,
    "z2": 1005,
@@ -1778,7 +1778,7 @@
    "z5": 0
   },
   "runs_with_zones": 1,
-  "monotony": null,
-  "strain": null
+  "monotony": 0.6,
+  "strain": 83.0
  }
 ]

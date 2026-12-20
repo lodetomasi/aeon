@@ -394,6 +394,7 @@
     "note": "Dati della notte 18→19 dicembre non ancora sincronizzati né da Oura né da Garmin al momento dell’aggiornamento (ultimo dato notturno Oura: 18 dicembre con lnRMSSD 4,56 / HRV 96 ms, FC a riposo 37 bpm, temperatura +0,14 °C, sonno 8 h 02, readiness 89; ultimo dato notturno Garmin: 17 dicembre). Sui dati disponibili non scatta alcun allarme: media a 7 giorni di lnRMSSD 4,57 (sopra la banda a 60 giorni 4,48–4,56) e media FC a riposo a 60 giorni 39,7 bpm. Nella giornata di ieri Oura ha segnalato 14.215 passi e 435 min di stress alto. CTL 56,4. ATL 32,5. TSB +19,9. ACWR 0,38. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
     "decision": "Confermato il lungo facile da 10 km in Z2 (FC 125–143 bpm) previsto nella settimana di scarico. I parametri di carico sono ampiamente favorevoli (TSB +19,9, ACWR 0,38, settimana a 6,0 km) e non ci sono segnali contrari, ma vista l’assenza dei dati notturni e lo stress diurno di ieri (435 min) è opportuno restare rigorosamente in Z2 senza sforare in Z3, verificando HRV e FC a riposo appena i dispositivi sincronizzano per arrivare fresco al 4×3′ di domani.",
     "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→56,4, con forma molto positiva (TSB +19,9). Ultimi dati fisiologici (18 dic): FC a riposo 37→37 bpm, lnRMSSD 4,61→4,56. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "esito": "Dopo la sincronizzazione tardiva di Oura, la notte 18→19 dicembre è risultata in ALLERTA su tutti e tre i segnali (FC a riposo 45 bpm, HRV 66 ms / lnRMSSD 4,19, temperatura +0,56 °C, sonno 6 h 35, readiness 66). Il lungo da 10 km è stato annullato, con solo un breve kettlebell complex (carico 4,1) e recupero notturno esteso (8 h 58, punteggio 82). Il 20 dicembre al mattino tutti i parametri sono rientrati completamente: FC a riposo 45→34 bpm, HRV 66→102 ms (lnRMSSD 4,19→4,62), temperatura +0,56→−0,07 °C, readiness 66→86, media a 7 giorni di lnRMSSD in banda a 4,54, TSB da +11,4 a +16,4, ACWR 0,59→0,48.",
     "consiglio": {
       "per": "2026-12-20",
       "cosa": "Domani: ripetute VO2max 4×3′ (spostate da venerdì 18).",
@@ -402,6 +403,25 @@
       "poi": [
         "21 dicembre: palestra come da piano del lunedì.",
         "22 dicembre: corsa facile in Z1–Z2 (FC < 144 bpm)."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "day": 24,
+    "status": "OK",
+    "title": "Pieno rientro dopo l’allerta di ieri: FC minima 34 bpm, HRV 102 ms e via libera al 4×3′.",
+    "note": "lnRMSSD 4,62 (HRV 102 ms), sopra la banda a 60 giorni (4,47–4,56), in netto rimbalzo dal crollo di ieri (4,19 / 66 ms). Media a 7 giorni 4,54, dentro la banda. FC a riposo 34 bpm, −5,8 sulla media a 60 giorni (39,8) e −11 bpm rispetto a ieri (45). Temperatura −0,07 °C, completamente rientrata dopo il picco di +0,56 °C di ieri. Sonno 8 h 58, punteggio 82, profondo 1 h 49, REM 1 h 43: la notte più lunga della settimana, +1 h 21 sopra la media di 14 notti (7 h 37). Readiness 86 (ieri 66). Body Battery non disponibile (nessun dato notturno Garmin dal 17 dicembre). CTL 57,1. ATL 36,1. TSB +16,4. ACWR 0,48. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
+    "decision": "Confermate le ripetute VO2max 4×3′ (spostate da venerdì 18 al posto del lungo corto da 9 km). Tutti i criteri di via libera sono soddisfatti dopo il completo rientro dall’allerta isolata di ieri: lnRMSSD a 7 giorni in banda (4,54), TSB ampiamente positivo (+16,4), temperatura nella norma (−0,07 °C), FC a riposo 34 bpm, HRV 102 ms e 8 h 58 di sonno. Riscaldamento progressivo in Z1–Z2 per verificare le sensazioni, poi 4×3′ in Z4–Z5 (FC ≥ 158 bpm nella seconda metà di ogni ripetuta) con recuperi di corsa facile e defaticamento in Z1–Z2.",
+    "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→57,1, con forma molto positiva (TSB +16,4). Recupero in netto miglioramento: FC a riposo 37→34 bpm, lnRMSSD 4,61→4,62. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "consiglio": {
+      "per": "2026-12-21",
+      "cosa": "Domani: palestra (upper body).",
+      "target": "Sessione su macchine Technogym (Wide Chest Press, Pull Down, Row, Biceps) a 1–2 ripetizioni in riserva; nessuna corsa.",
+      "perche": "Lunedì da piano è palestra, ideale per lasciare recuperare le gambe dopo il 4×3′ di oggi e aprire la nuova settimana di carico con ampio margine sotto il tetto di 45 km.",
+      "poi": [
+        "22 dicembre: corsa facile, circa 8 km in Z1–Z2 (FC < 144 bpm).",
+        "23 dicembre: palestra (kettlebell complex)."
       ]
     }
   }
