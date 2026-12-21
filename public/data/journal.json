@@ -414,6 +414,7 @@
     "note": "lnRMSSD 4,62 (HRV 102 ms), sopra la banda a 60 giorni (4,47–4,56), in netto rimbalzo dal crollo di ieri (4,19 / 66 ms). Media a 7 giorni 4,54, dentro la banda. FC a riposo 34 bpm, −5,8 sulla media a 60 giorni (39,8) e −11 bpm rispetto a ieri (45). Temperatura −0,07 °C, completamente rientrata dopo il picco di +0,56 °C di ieri. Sonno 8 h 58, punteggio 82, profondo 1 h 49, REM 1 h 43: la notte più lunga della settimana, +1 h 21 sopra la media di 14 notti (7 h 37). Readiness 86 (ieri 66). Body Battery non disponibile (nessun dato notturno Garmin dal 17 dicembre). CTL 57,1. ATL 36,1. TSB +16,4. ACWR 0,48. Nessuna attività registrata oggi. Settimana 14–20 dicembre a 6,0 km in 1 corsa.",
     "decision": "Confermate le ripetute VO2max 4×3′ (spostate da venerdì 18 al posto del lungo corto da 9 km). Tutti i criteri di via libera sono soddisfatti dopo il completo rientro dall’allerta isolata di ieri: lnRMSSD a 7 giorni in banda (4,54), TSB ampiamente positivo (+16,4), temperatura nella norma (−0,07 °C), FC a riposo 34 bpm, HRV 102 ms e 8 h 58 di sonno. Riscaldamento progressivo in Z1–Z2 per verificare le sensazioni, poi 4×3′ in Z4–Z5 (FC ≥ 158 bpm nella seconda metà di ogni ripetuta) con recuperi di corsa facile e defaticamento in Z1–Z2.",
     "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→57,1, con forma molto positiva (TSB +16,4). Recupero in netto miglioramento: FC a riposo 37→34 bpm, lnRMSSD 4,61→4,62. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa +1,3.",
+    "esito": "Le ripetute 4×3′ previste non sono state svolte; al loro posto due sedute registrate su Garmin: pesi (18′01″, FC media 84 bpm, carico 2,2) e una corsa facile di 6,58 km in 42′24″ (passo 6:27/km, FC media 121 bpm, max 164, carico 68,7; stream secondo per secondo non disponibile, quindi zone, disaccoppiamento e FC al passo non calcolabili). Carico giornaliero 70,9 e settimana di scarico 14–20 dicembre chiusa a 12,5 km in 2 corse (carico 207,8, monotonia 0,82, strain 171). Il carico passa al mattino del 21 a CTL 57,3, ATL 39,6, TSB +12,6, ACWR 0,62. Per la notte 20→21 dicembre Oura e Garmin non sono ancora sincronizzati; WHOOP (ripreso il 20 dicembre) ha registrato Recovery 95%, HRV 120,4 ms (lnRMSSD 4,79), FC a riposo 37 bpm e 7 h 07′ di sonno.",
     "consiglio": {
       "per": "2026-12-21",
       "cosa": "Domani: palestra (upper body).",
@@ -422,6 +423,25 @@
       "poi": [
         "22 dicembre: corsa facile, circa 8 km in Z1–Z2 (FC < 144 bpm).",
         "23 dicembre: palestra (kettlebell complex)."
+      ]
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "day": 25,
+    "status": "OK",
+    "title": "Oura e Garmin non ancora sincronizzati, recupero ottimo su WHOOP e via libera al kettlebell.",
+    "note": "Dati della notte 20→21 dicembre non ancora sincronizzati né da Oura (ultimo dato notturno: 20 dicembre con lnRMSSD 4,62 / HRV 102 ms, FC a riposo 34 bpm, temperatura −0,07 °C, readiness 86, sonno 8 h 58) né da Garmin (nessuna notte dal 17 dicembre; Body Battery 14). Unico dispositivo sincronizzato stanotte è WHOOP (ripreso il 20 dicembre, senza baseline recente per il buco di 3 settimane): Recovery 95%, HRV 120,4 ms (lnRMSSD 4,79), FC a riposo 37 bpm (−2,7 sulla media a 60 giorni di 39,7), sonno 7 h 07′ (profondo 1 h 36′, REM 1 h 35′), strain 4,2 (ieri 3,2). Sui dati disponibili non scatta alcun allarme: media a 7 giorni di lnRMSSD 4,56 (dentro la banda a 60 giorni 4,47–4,57; 4,54 sul solo Oura fino al 20). CTL 57,3. ATL 39,6. TSB +12,6. ACWR 0,62. Nessuna attività registrata oggi. Settimana 21–27 dicembre appena aperta a 0 km (settimana scorsa chiusa a 12,5 km in 2 corse).",
+    "decision": "Confermata la seduta di forza con kettlebell da 16 kg (seduta completa da 5 giri; dal 20 dicembre sostituisce la palestra alle macchine del lunedì). Carico fresco dopo la settimana di scarico (TSB +12,6, ACWR 0,62) e recupero notturno molto buono su WHOOP (Recovery 95%, HRV 120,4 ms, FC a riposo 37 bpm), senza alcuna corsa prevista oggi.",
+    "outcome": "Fitness in calo nello scarico dal Giorno 1: CTL 61,0→57,3, con forma positiva (TSB +12,6). FC a riposo 37→37 bpm (WHOOP; ultimo Oura 34), lnRMSSD 4,61→4,79 (WHOOP; ultimo Oura 4,62). FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa con stream +1,3.",
+    "consiglio": {
+      "per": "2026-12-22",
+      "cosa": "Domani: corsa facile, circa 8 km in Z1–Z2.",
+      "target": "Circa 8 km in Z1–Z2, FC < 144 bpm (prevalentemente Z2 125–143 bpm), con disaccoppiamento < 5%.",
+      "perche": "Martedì da piano apre il volume di corsa della settimana 21–27 dicembre (0 km finora, ampio margine sotto il tetto di 45 km) dopo lo scarico chiuso a 12,5 km e la seduta di kettlebell di oggi. Carico fresco (TSB +12,6, ACWR 0,62).",
+      "poi": [
+        "23 dicembre: kettlebell da 16 kg (seduta di forza).",
+        "24 dicembre: riposo (o recupero attivo)."
       ]
     }
   }

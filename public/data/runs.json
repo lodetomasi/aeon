@@ -11986,5 +11986,23 @@
    "z5": 0
   },
   "zones_source": "stream_hr_1s_calibrated_zones"
+ },
+ {
+  "run_id": "2026-12-20-1",
+  "date": "2026-12-20",
+  "session_type": "unlabelled",
+  "treadmill": false,
+  "distance_km": 6.58,
+  "duration_s": 2544.0,
+  "pace_s_per_km": 387.0,
+  "avg_hr": 121.0,
+  "max_hr": 164.0,
+  "training_load": 68.7,
+  "hr_vs_expected_bpm": null,
+  "hr_vs_expected_windows": null,
+  "decoupling_pct": null,
+  "decoupling_applies": null,
+  "zones_s": null,
+  "zones_source": null
  }
 ]

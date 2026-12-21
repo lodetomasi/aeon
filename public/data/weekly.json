@@ -1766,10 +1766,10 @@
   "week_end": "2026-12-20",
   "complete": true,
   "days_covered": 7,
-  "runs": 1,
-  "km": 6.0,
-  "run_time_s": 2044,
-  "load": 136.9,
+  "runs": 2,
+  "km": 12.5,
+  "run_time_s": 4588,
+  "load": 207.8,
   "zones_s": {
    "z1": 1043,
    "z2": 1005,
@@ -1778,7 +1778,22 @@
    "z5": 0
   },
   "runs_with_zones": 1,
-  "monotony": 0.6,
-  "strain": 83.0
+  "monotony": 0.82,
+  "strain": 171.0
+ },
+ {
+  "iso_week": "2026-W52",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-27",
+  "complete": false,
+  "days_covered": 1,
+  "runs": 0,
+  "km": 0.0,
+  "run_time_s": 0,
+  "load": 0.0,
+  "zones_s": null,
+  "runs_with_zones": 0,
+  "monotony": null,
+  "strain": null
  }
 ]
