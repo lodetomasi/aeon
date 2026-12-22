@@ -4,24 +4,24 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-21"
+  "end": "2026-12-22"
  },
- "data_as_of": "2026-12-21",
+ "data_as_of": "2026-12-22",
  "counts": {
-  "daily": 600,
+  "daily": 601,
   "runs": 501,
   "weekly": 87
  },
  "coverage_daily": {
   "resting_hr": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 574
+   "last": "2026-12-22",
+   "days": 575
   },
   "hrv_ms": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 573
+   "last": "2026-12-22",
+   "days": 574
   },
   "sleep_score": {
    "first": "2025-05-01",
@@ -30,18 +30,18 @@
   },
   "sleep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 574
+   "last": "2026-12-22",
+   "days": 575
   },
   "deep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 574
+   "last": "2026-12-22",
+   "days": 575
   },
   "rem_h": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 568
+   "last": "2026-12-22",
+   "days": 569
   },
   "body_battery": {
    "first": "2025-05-01",
@@ -60,18 +60,18 @@
   },
   "whoop_recovery": {
    "first": "2026-06-18",
-   "last": "2026-12-21",
-   "days": 66
+   "last": "2026-12-22",
+   "days": 67
   },
   "whoop_strain": {
    "first": "2026-06-07",
-   "last": "2026-12-21",
-   "days": 74
+   "last": "2026-12-22",
+   "days": 75
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 600
+   "last": "2026-12-22",
+   "days": 601
   },
   "weight": {
    "first": "2026-01-17",
@@ -97,17 +97,17 @@
   "resting_hr": {
    "garmin": 520,
    "oura": 26,
-   "whoop": 28
+   "whoop": 29
   },
   "hrv_ms": {
    "garmin": 519,
    "oura": 26,
-   "whoop": 28
+   "whoop": 29
   },
   "sleep_h": {
    "garmin": 520,
    "oura": 26,
-   "whoop": 28
+   "whoop": 29
   },
   "sleep_score": {
    "garmin": 520,
