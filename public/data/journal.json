@@ -475,11 +475,12 @@
     "decision": "Confermati il VO2max 4×3′ (spostato da domenica 20 a oggi sul calendario Garmin) e la seduta di forza del mercoledì con kettlebell da 16 kg. Tutti i criteri di via libera sono pienamente soddisfatti: lnRMSSD a 7 giorni sopra banda (4,60), TSB molto positivo (+16,0), ACWR basso (0,58) e Recovery WHOOP al 98% con HRV 119,4 ms e quasi 8 ore di sonno. Corsa: riscaldamento 2 km in Z1–Z2 (125–142 bpm), 4×3′ a 3:42–3:48/km (Z4–Z5, FC ≥ 158 bpm nella seconda metà di ogni ripetuta) con 2′ di recupero facile, defaticamento 1,5 km in Z1–Z2 (~7,8 km totali); poi kettlebell complex da 16 kg.",
     "outcome": "Fitness in calo dal Giorno 1 per lo scarico e il basso volume recente: CTL 61,0→55,8, con forma molto positiva (TSB +16,0). FC a riposo 37→42 bpm (WHOOP; ultimo Oura 34), lnRMSSD 4,61→4,78 (WHOOP; ultimo Oura 4,62). FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa con stream +1,3.",
     "consiglio": {
-      "per": "2026-12-24",
-      "cosa": "Domani: soglia 3×8′ (seduta di qualità del 24 dicembre sul calendario Garmin).",
-      "target": "Riscaldamento in Z1–Z2, poi 3×8′ in soglia (Z4, 158–168 bpm) con recuperi facili e defaticamento in Z1–Z2; se al mattino HRV o sensazioni calano dopo il 4×3′ di oggi, convertire in corsa facile Z1–Z2 (FC < 144 bpm).",
-      "perche": "Giovedì 24 dicembre da calendario Garmin è prevista la seduta di soglia 3×8′ prima del riposo di Natale (25 dicembre); forma molto fresca (TSB +16,0) e volume settimanale ancora basso (5,6 km + ~7,8 km oggi, ampio margine sotto il tetto di 45 km), ma due qualità consecutive richiedono verifica del recupero domattina.",
+      "per": "2026-12-23",
+      "cosa": "VO2max 4×3′, poi kettlebell.",
+      "target": "Riscaldamento 2 km a 125–142 bpm, 4×3′ a 3:42–3:48/km con recupero di 2′, defaticamento 1,5 km; poi kettlebell.",
+      "perche": "TSB +16 e ACWR 0,58 (fresco), HRV nella norma (WHOOP recovery 98%, lnRMSSD 4,78).",
       "poi": [
+        "24 dicembre: soglia 3×8′.",
         "25 dicembre: riposo (giorno di Natale da piano).",
         "26 dicembre: lungo corto (~9–10 km in Z1–Z2, con variazioni se recupero in banda)."
       ]
