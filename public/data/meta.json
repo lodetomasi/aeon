@@ -4,24 +4,24 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-22"
+  "end": "2026-12-23"
  },
- "data_as_of": "2026-12-22",
+ "data_as_of": "2026-12-23",
  "counts": {
-  "daily": 601,
-  "runs": 501,
+  "daily": 602,
+  "runs": 502,
   "weekly": 87
  },
  "coverage_daily": {
   "resting_hr": {
    "first": "2025-05-01",
-   "last": "2026-12-22",
-   "days": 575
+   "last": "2026-12-23",
+   "days": 576
   },
   "hrv_ms": {
    "first": "2025-05-01",
-   "last": "2026-12-22",
-   "days": 574
+   "last": "2026-12-23",
+   "days": 575
   },
   "sleep_score": {
    "first": "2025-05-01",
@@ -30,23 +30,23 @@
   },
   "sleep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-22",
-   "days": 575
+   "last": "2026-12-23",
+   "days": 576
   },
   "deep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-22",
-   "days": 575
+   "last": "2026-12-23",
+   "days": 576
   },
   "rem_h": {
    "first": "2025-05-01",
-   "last": "2026-12-22",
-   "days": 569
+   "last": "2026-12-23",
+   "days": 570
   },
   "body_battery": {
    "first": "2025-05-01",
-   "last": "2026-12-21",
-   "days": 598
+   "last": "2026-12-23",
+   "days": 600
   },
   "oura_readiness": {
    "first": "2026-11-25",
@@ -60,18 +60,18 @@
   },
   "whoop_recovery": {
    "first": "2026-06-18",
-   "last": "2026-12-22",
-   "days": 67
+   "last": "2026-12-23",
+   "days": 68
   },
   "whoop_strain": {
    "first": "2026-06-07",
-   "last": "2026-12-22",
-   "days": 75
+   "last": "2026-12-23",
+   "days": 76
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-22",
-   "days": 601
+   "last": "2026-12-23",
+   "days": 602
   },
   "weight": {
    "first": "2026-01-17",
@@ -88,7 +88,7 @@
   "with_zones": 498,
   "with_decoupling": 378,
   "with_hr_vs_expected": 386,
-  "without_stream": 3,
+  "without_stream": 4,
   "stream_without_detail_dates": [
    "2025-10-04"
   ]
@@ -97,17 +97,17 @@
   "resting_hr": {
    "garmin": 520,
    "oura": 26,
-   "whoop": 29
+   "whoop": 30
   },
   "hrv_ms": {
    "garmin": 519,
    "oura": 26,
-   "whoop": 29
+   "whoop": 30
   },
   "sleep_h": {
    "garmin": 520,
    "oura": 26,
-   "whoop": 29
+   "whoop": 30
   },
   "sleep_score": {
    "garmin": 520,
@@ -115,6 +115,7 @@
   }
  },
  "refresh_errors": [
-  "garmin: GET /activity-service/activity/25459305724/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}"
+  "garmin: GET /activity-service/activity/25459305724/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}",
+  "garmin: GET /activity-service/activity/25476242472/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}"
  ]
 }
