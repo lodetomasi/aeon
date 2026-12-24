@@ -12022,5 +12022,23 @@
   "decoupling_applies": null,
   "zones_s": null,
   "zones_source": null
+ },
+ {
+  "run_id": "2026-12-23-1",
+  "date": "2026-12-23",
+  "session_type": "intervals",
+  "treadmill": false,
+  "distance_km": 5.43,
+  "duration_s": 1558.0,
+  "pace_s_per_km": 287.0,
+  "avg_hr": 139.0,
+  "max_hr": 164.0,
+  "training_load": 85.1,
+  "hr_vs_expected_bpm": null,
+  "hr_vs_expected_windows": null,
+  "decoupling_pct": null,
+  "decoupling_applies": null,
+  "zones_s": null,
+  "zones_source": null
  }
 ]

@@ -4,44 +4,44 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-23"
+  "end": "2026-12-24"
  },
- "data_as_of": "2026-12-23",
+ "data_as_of": "2026-12-24",
  "counts": {
-  "daily": 602,
-  "runs": 502,
+  "daily": 603,
+  "runs": 503,
   "weekly": 87
  },
  "coverage_daily": {
   "resting_hr": {
    "first": "2025-05-01",
-   "last": "2026-12-23",
-   "days": 576
+   "last": "2026-12-24",
+   "days": 552
   },
   "hrv_ms": {
    "first": "2025-05-01",
-   "last": "2026-12-23",
-   "days": 575
+   "last": "2026-12-24",
+   "days": 551
   },
   "sleep_score": {
    "first": "2025-05-01",
-   "last": "2026-12-20",
-   "days": 546
+   "last": "2026-12-24",
+   "days": 552
   },
   "sleep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-23",
-   "days": 576
+   "last": "2026-12-24",
+   "days": 552
   },
   "deep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-23",
-   "days": 576
+   "last": "2026-12-24",
+   "days": 552
   },
   "rem_h": {
    "first": "2025-05-01",
-   "last": "2026-12-23",
-   "days": 570
+   "last": "2026-12-24",
+   "days": 548
   },
   "body_battery": {
    "first": "2025-05-01",
@@ -49,29 +49,29 @@
    "days": 600
   },
   "oura_readiness": {
-   "first": "2026-11-25",
-   "last": "2026-12-20",
-   "days": 26
+   "first": null,
+   "last": null,
+   "days": 0
   },
   "oura_temp_dev": {
-   "first": "2026-11-25",
-   "last": "2026-12-20",
-   "days": 26
+   "first": null,
+   "last": null,
+   "days": 0
   },
   "whoop_recovery": {
    "first": "2026-06-18",
-   "last": "2026-12-23",
-   "days": 68
+   "last": "2026-12-24",
+   "days": 69
   },
   "whoop_strain": {
-   "first": "2026-06-07",
-   "last": "2026-12-23",
+   "first": "2026-06-17",
+   "last": "2026-12-24",
    "days": 76
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-23",
-   "days": 602
+   "last": "2026-12-24",
+   "days": 603
   },
   "weight": {
    "first": "2026-01-17",
@@ -80,42 +80,40 @@
   },
   "anomaly_status": {
    "first": "2025-05-01",
-   "last": "2026-12-20",
-   "days": 545
+   "last": "2026-12-24",
+   "days": 544
   }
  },
  "coverage_runs": {
   "with_zones": 498,
   "with_decoupling": 378,
   "with_hr_vs_expected": 386,
-  "without_stream": 4,
+  "without_stream": 5,
   "stream_without_detail_dates": [
    "2025-10-04"
   ]
  },
  "source_counts": {
   "resting_hr": {
-   "garmin": 520,
-   "oura": 26,
-   "whoop": 30
+   "garmin": 483,
+   "whoop": 69
   },
   "hrv_ms": {
-   "garmin": 519,
-   "oura": 26,
-   "whoop": 30
+   "garmin": 482,
+   "whoop": 69
   },
   "sleep_h": {
-   "garmin": 520,
-   "oura": 26,
-   "whoop": 30
+   "garmin": 483,
+   "whoop": 69
   },
   "sleep_score": {
-   "garmin": 520,
-   "oura": 26
+   "garmin": 483,
+   "whoop": 69
   }
  },
  "refresh_errors": [
   "garmin: GET /activity-service/activity/25459305724/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}",
-  "garmin: GET /activity-service/activity/25476242472/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}"
+  "garmin: GET /activity-service/activity/25476242472/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}",
+  "garmin: GET /activity-service/activity/25480904315/details: HTTP 404 {\"error\":\"NOT_FOUND\",\"status\":404}"
  ]
 }
