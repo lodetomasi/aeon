@@ -536,6 +536,7 @@
     "note": "Dati notturni 25→26 dicembre da WHOOP (unica fonte di recupero attiva; nessuna notte Garmin dal 17 dicembre, Body Battery non disponibile oggi). Su WHOOP: Recovery 75% (ieri 53%; fascia storica 63,3–79,3%, media 71,3%), HRV 94,2 ms (lnRMSSD 4,545, ieri 4,37; in netta risalita ma per il terzo giorno consecutivo appena sotto la banda storica WHOOP 4,55–4,64, mantenendo lo stato ATTENZIONE), FC a riposo 43 bpm (ieri 45; +0,6 sulla media storica WHOOP di 42,4 bpm, nella norma), sonno 7 h 42′ contro un fabbisogno di 8 h 21′ (performance 79%, efficienza 95,7%, profondo 1 h 50′, REM 1 h 47′), temperatura cutanea 32,3 °C (−1,6 °C sulla media storica WHOOP di 33,9 °C, sotto la fascia abituale), SpO2 96,1%, strain 3,1 (ieri 12,6). Media recente di lnRMSSD su WHOOP (6 notti dal rientro del 21 dicembre) 4,63 (HRV media 103,6 ms), dentro la banda storica 4,55–4,64 (media 4,60). CTL 58,8. ATL 54,3. TSB −3,1. ACWR 1,00. Nessuna attività registrata oggi. Settimana 21–27 dicembre a 23,2 km in 4 corse su 45 km massimi.",
     "decision": "Riposo completo confermato per il giorno di partenza verso New York (calendario Garmin libero il 26 e 27 dicembre, nessuna corsa né kettlebell). Nonostante il recupero WHOOP tornato in zona verde al 75% e la FC a riposo rientrata a 43 bpm, lo stato resta ATTENZIONE (lnRMSSD 4,545, terzo giorno appena sotto la banda storica 4,55–4,64) e la forma è scesa in lieve affaticamento (TSB −3,1) dopo quattro corse consecutive (22–25 dicembre, 23,2 km) e la seduta di ieri (5,88 km con FC media 147 bpm e max 172 bpm, più forza). Il riposo di viaggio serve a consolidare il recupero, assorbire il blocco 22–25 dicembre e gestire il fuso orario con idratazione, mobilità leggera e sonno.",
     "outcome": "Fitness vicina al Giorno 1 dopo quattro corse in settimana (CTL 61,0→58,8) con forma passata in lieve affaticamento (TSB −3,1). Su WHOOP: FC a riposo 43 bpm (+0,6 sulla baseline storica), lnRMSSD oggi 4,545 (media ultime 6 notti 4,63 vs banda 4,55–4,64). FC al passo media dal Giorno 1 +5,0 bpm sull’atteso; ultima corsa con stream (15/12) +1,3.",
+    "esito": "Riposo rispettato: nessuna attività registrata su Garmin (carico 0) e strain giornaliero WHOOP 5,0 (ieri 12,6), giorno di viaggio verso New York. Il carico scende a CTL 57,4 (da 58,8), ATL 46,6 (da 54,3), TSB +4,5 (da −3,1), ACWR 0,81 (da 1,00). La notte 26→27 dicembre su WHOOP non è ancora sincronizzata, quindi l’effetto del riposo su HRV, FC a riposo e sonno non è ancora misurabile; l’ultimo dato disponibile resta la notte 25→26 (Recovery 75%, HRV 94,2 ms, lnRMSSD 4,545, FC a riposo 43 bpm). Settimana 21–27 dicembre chiusa a 23,2 km in 4 corse su 45 km massimi.",
     "consiglio": {
       "per": "2026-12-27",
       "cosa": "Riposo completo a New York (secondo giorno consecutivo libero in calendario).",
@@ -546,6 +547,21 @@
         "30 dicembre: Facile 7 km in Z2 (125–143 bpm).",
         "2 gennaio: Facile 6 km con allunghi (nessun kettlebell fino al rientro del 4 gennaio)."
       ]
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "day": 31,
+    "status": "ATTENZIONE",
+    "title": "ATTENZIONE: HRV WHOOP ancora appena sotto banda all’ultima notte disponibile; secondo giorno di riposo a New York, TSB tornato positivo (+4,5).",
+    "note": "Notte 26→27 dicembre non ancora sincronizzata su WHOOP (fuso di New York); ultimo dato disponibile la notte 25→26 su WHOOP (unica fonte di recupero; nessuna notte Garmin): Recovery 75%, HRV 94,2 ms (lnRMSSD 4,545, secondo giorno di fila sotto la banda storica WHOOP 4,55–4,64, da cui lo stato ATTENZIONE), FC a riposo 43 bpm (+0,6 sulla media storica WHOOP di 42,4, sotto la soglia di allerta di +5), sonno 7 h 42′ contro 8 h 21′ di fabbisogno (performance 79%, profondo 1 h 50′, REM 1 h 47′), temperatura cutanea 32,3 °C (−1,6 °C sulla media storica, nella norma). Media lnRMSSD ultime 7 notti WHOOP 4,63, dentro la banda. Carico: CTL 57,4, ATL 46,6, TSB +4,5, ACWR 0,81. Nessuna attività registrata oggi. Settimana 21–27 dicembre chiusa a 23,2 km in 4 corse su 45 km massimi.",
+    "decision": "Riposo completo come da calendario Garmin (26 e 27 dicembre liberi per il viaggio a New York): nessuna corsa né kettlebell (sospeso fino al rientro del 4 gennaio). Con HRV ancora al bordo inferiore della banda e TSB appena tornato positivo, il secondo giorno di scarico serve ad assorbire il volo e il blocco di 4 corse del 22–25 dicembre prima della ripresa facile.",
+    "outcome": "Fitness in leggero calo dal Giorno 1 (CTL 61,0→57,4) con forma ancora positiva (TSB +22,8→+4,5) dopo due giorni di riposo. Su WHOOP: FC a riposo 43 bpm (+0,6 sulla baseline storica), lnRMSSD media 7 notti 4,63, dentro la banda 4,55–4,64.",
+    "consiglio": {
+      "per": "2026-12-28",
+      "cosa": "Facile 6 km a New York in Z1–Z2.",
+      "target": "FC 125–143 bpm per tutta la corsa, nessun allungo; se la notte WHOOP mostra FC a riposo ≥ 47 bpm o Recovery in rosso, accorciare a 4–5 km.",
+      "perche": "Prima delle tre corse facili concordate per New York (28/12, 30/12, 2/1): con TSB +4,5 e HRV al bordo inferiore della banda serve ripartire con volume basso e intensità controllata, senza ripetere la Z3 della facile del 25 dicembre (FC media 147 bpm)."
     }
   }
 ]
