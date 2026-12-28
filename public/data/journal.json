@@ -557,11 +557,31 @@
     "note": "Notte 26→27 dicembre non ancora sincronizzata su WHOOP (fuso di New York); ultimo dato disponibile la notte 25→26 su WHOOP (unica fonte di recupero; nessuna notte Garmin): Recovery 75%, HRV 94,2 ms (lnRMSSD 4,545, secondo giorno di fila sotto la banda storica WHOOP 4,55–4,64, da cui lo stato ATTENZIONE), FC a riposo 43 bpm (+0,6 sulla media storica WHOOP di 42,4, sotto la soglia di allerta di +5), sonno 7 h 42′ contro 8 h 21′ di fabbisogno (performance 79%, profondo 1 h 50′, REM 1 h 47′), temperatura cutanea 32,3 °C (−1,6 °C sulla media storica, nella norma). Media lnRMSSD ultime 7 notti WHOOP 4,63, dentro la banda. Carico: CTL 57,4, ATL 46,6, TSB +4,5, ACWR 0,81. Nessuna attività registrata oggi. Settimana 21–27 dicembre chiusa a 23,2 km in 4 corse su 45 km massimi.",
     "decision": "Riposo completo come da calendario Garmin (26 e 27 dicembre liberi per il viaggio a New York): nessuna corsa né kettlebell (sospeso fino al rientro del 4 gennaio). Con HRV ancora al bordo inferiore della banda e TSB appena tornato positivo, il secondo giorno di scarico serve ad assorbire il volo e il blocco di 4 corse del 22–25 dicembre prima della ripresa facile.",
     "outcome": "Fitness in leggero calo dal Giorno 1 (CTL 61,0→57,4) con forma ancora positiva (TSB +22,8→+4,5) dopo due giorni di riposo. Su WHOOP: FC a riposo 43 bpm (+0,6 sulla baseline storica), lnRMSSD media 7 notti 4,63, dentro la banda 4,55–4,64.",
+    "esito": "Riposo rispettato: nessuna attività su Garmin (carico 0) e strain WHOOP 4,3 (ieri 5,0). Carico: CTL 57,4→56,0, ATL 46,6→39,9, TSB +4,5→+10,9, ACWR 0,81→0,65. La notte 26→27 su WHOOP, ora sincronizzata, mostra Recovery 75% (stabile), HRV 94,4 ms (lnRMSSD 4,548, da 4,545), FC a riposo 44 bpm (+1,9 sulla media 60 gg WHOOP di 42,1), sonno 6 h 55′ contro 7 h 59′ di fabbisogno (performance 73%), temperatura cutanea 33,75 °C (+1,1 °C sulla media 60 gg WHOOP di 32,68). L’effetto del secondo giorno di riposo sarà misurabile con la notte 27→28, non ancora sincronizzata.",
     "consiglio": {
       "per": "2026-12-28",
       "cosa": "Facile 6 km a New York in Z1–Z2.",
       "target": "FC 125–143 bpm per tutta la corsa, nessun allungo; se la notte WHOOP mostra FC a riposo ≥ 47 bpm o Recovery in rosso, accorciare a 4–5 km.",
       "perche": "Prima delle tre corse facili concordate per New York (28/12, 30/12, 2/1): con TSB +4,5 e HRV al bordo inferiore della banda serve ripartire con volume basso e intensità controllata, senza ripetere la Z3 della facile del 25 dicembre (FC media 147 bpm)."
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "day": 32,
+    "status": "ATTENZIONE",
+    "title": "ATTENZIONE: temperatura cutanea WHOOP +1,1 °C sulla media 60 gg; HRV e FC a riposo stabili, TSB +10,9. Ripresa facile a New York.",
+    "note": "Notte 27→28 dicembre non ancora sincronizzata su WHOOP (fuso di New York); ultimo dato disponibile la notte 26→27 su WHOOP (unica fonte di recupero; nessuna notte Garmin): Recovery 75%, HRV 94,4 ms (lnRMSSD 4,548, dentro la banda 60 gg WHOOP 4,518–4,640, al bordo inferiore della banda storica 4,55–4,64), FC a riposo 44 bpm (+1,9 sulla media 60 gg WHOOP di 42,1, sotto la soglia di allerta di +5), sonno 6 h 55′ contro 7 h 59′ di fabbisogno (performance 73%, efficienza 90%, profondo 1 h 44′, REM 1 h 50′), temperatura cutanea 33,75 °C (+1,1 °C sulla media 60 gg WHOOP di 32,68, da cui lo stato ATTENZIONE). Media lnRMSSD ultime 7 notti WHOOP 4,617, dentro la banda. Carico: CTL 56,0, ATL 39,9, TSB +10,9, ACWR 0,65. Nessuna attività registrata oggi. Settimana 28 dicembre–3 gennaio a 0 km su 45 km massimi.",
+    "decision": "Facile 6 km in Z1–Z2 (125–143 bpm) confermata come da piano concordato per New York (28/12, 30/12, 2/1; kettlebell sospeso fino al rientro del 4 gennaio). Non c’è una seduta di qualità da valutare: HRV 7 gg in banda e TSB +10,9 consentono la ripresa, e i criteri per accorciare a 4–5 km (FC a riposo ≥ 47 bpm o Recovery in rosso) non sono scattati. La temperatura cutanea +1,1 °C resta da ricontrollare con la notte 27→28.",
+    "outcome": "Fitness in calo dal Giorno 1 (CTL 61,0→56,0) con forma fresca (TSB +22,8→+10,9) dopo due giorni di riposo. Su WHOOP: FC a riposo 44 bpm (+1,9 sulla media 60 gg), lnRMSSD media 7 notti 4,617 in banda; temperatura cutanea +1,1 °C da monitorare. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso.",
+    "consiglio": {
+      "per": "2026-12-29",
+      "cosa": "Riposo (nessuna corsa né kettlebell).",
+      "target": "Camminata leggera, idratazione e sonno vicino al fabbisogno WHOOP (circa 8 h); obiettivo temperatura cutanea rientrata entro +0,5 °C dalla media e lnRMSSD stabile sopra 4,55.",
+      "perche": "Giorno libero tra le facili del 28 e del 30 dicembre nel piano concordato per New York: con temperatura cutanea fuori norma conviene alternare corsa e riposo e verificare la risposta alla ripresa di oggi.",
+      "poi": [
+        "30 dicembre: Facile 7 km in Z2 (125–143 bpm).",
+        "2 gennaio: Facile 6 km con allunghi (nessun kettlebell fino al rientro del 4 gennaio)."
+      ]
     }
   }
 ]
