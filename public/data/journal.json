@@ -569,15 +569,15 @@
     "date": "2026-12-28",
     "day": 32,
     "status": "ATTENZIONE",
-    "title": "ATTENZIONE: temperatura cutanea WHOOP +1,1 °C sulla media 60 gg; HRV e FC a riposo stabili, TSB +10,9. Ripresa facile a New York.",
+    "title": "ATTENZIONE: temperatura cutanea WHOOP +1,1 °C sulla media 60 gg; HRV e FC a riposo stabili, TSB +10,9. Facile 6 km spostata a domani per pioggia a New York.",
     "note": "Notte 27→28 dicembre non ancora sincronizzata su WHOOP (fuso di New York); ultimo dato disponibile la notte 26→27 su WHOOP (unica fonte di recupero; nessuna notte Garmin): Recovery 75%, HRV 94,4 ms (lnRMSSD 4,548, dentro la banda 60 gg WHOOP 4,518–4,640, al bordo inferiore della banda storica 4,55–4,64), FC a riposo 44 bpm (+1,9 sulla media 60 gg WHOOP di 42,1, sotto la soglia di allerta di +5), sonno 6 h 55′ contro 7 h 59′ di fabbisogno (performance 73%, efficienza 90%, profondo 1 h 44′, REM 1 h 50′), temperatura cutanea 33,75 °C (+1,1 °C sulla media 60 gg WHOOP di 32,68, da cui lo stato ATTENZIONE). Media lnRMSSD ultime 7 notti WHOOP 4,617, dentro la banda. Carico: CTL 56,0, ATL 39,9, TSB +10,9, ACWR 0,65. Nessuna attività registrata oggi. Settimana 28 dicembre–3 gennaio a 0 km su 45 km massimi.",
-    "decision": "Facile 6 km in Z1–Z2 (125–143 bpm) confermata come da piano concordato per New York (28/12, 30/12, 2/1; kettlebell sospeso fino al rientro del 4 gennaio). Non c’è una seduta di qualità da valutare: HRV 7 gg in banda e TSB +10,9 consentono la ripresa, e i criteri per accorciare a 4–5 km (FC a riposo ≥ 47 bpm o Recovery in rosso) non sono scattati. La temperatura cutanea +1,1 °C resta da ricontrollare con la notte 27→28.",
+    "decision": "Riposo oggi 28 dicembre: Lorenzo ha spostato la corsa facile di 6 km in Z2 da oggi a domani 29 dicembre, perché a New York piove molto e ieri ha camminato tantissimo. La modifica è già verificata sul calendario Garmin. Oggi nessuna corsa né kettlebell (sospeso fino al rientro del 4 gennaio). Domani 29/12: Facile 6 km Z2 (FC 125–142). Il 30/12 resta Facile 7 km Z2. HRV 7 gg in banda e TSB +10,9; la temperatura cutanea +1,1 °C resta da ricontrollare con la notte 27→28.",
     "outcome": "Fitness in calo dal Giorno 1 (CTL 61,0→56,0) con forma fresca (TSB +22,8→+10,9) dopo due giorni di riposo. Su WHOOP: FC a riposo 44 bpm (+1,9 sulla media 60 gg), lnRMSSD media 7 notti 4,617 in banda; temperatura cutanea +1,1 °C da monitorare. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso.",
     "consiglio": {
       "per": "2026-12-29",
-      "cosa": "Riposo (nessuna corsa né kettlebell).",
-      "target": "Camminata leggera, idratazione e sonno vicino al fabbisogno WHOOP (circa 8 h); obiettivo temperatura cutanea rientrata entro +0,5 °C dalla media e lnRMSSD stabile sopra 4,55.",
-      "perche": "Giorno libero tra le facili del 28 e del 30 dicembre nel piano concordato per New York: con temperatura cutanea fuori norma conviene alternare corsa e riposo e verificare la risposta alla ripresa di oggi.",
+      "cosa": "Facile 6 km in Z2 (spostata da oggi 28/12).",
+      "target": "FC 125–142 bpm per tutta la corsa, nessun allungo.",
+      "perche": "Lorenzo ha spostato la facile di 6 km da oggi 28/12 a domani 29/12 perché a New York piove molto e ieri ha camminato tantissimo. La modifica è già verificata sul calendario Garmin. Oggi 28/12 resta riposo; il 30/12 resta Facile 7 km Z2.",
       "poi": [
         "30 dicembre: Facile 7 km in Z2 (125–143 bpm).",
         "2 gennaio: Facile 6 km con allunghi (nessun kettlebell fino al rientro del 4 gennaio)."
