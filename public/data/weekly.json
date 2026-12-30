@@ -1801,7 +1801,7 @@
   "week_start": "2026-12-28",
   "week_end": "2027-01-03",
   "complete": false,
-  "days_covered": 2,
+  "days_covered": 3,
   "runs": 0,
   "km": 0.0,
   "run_time_s": 0,

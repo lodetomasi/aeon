@@ -4,44 +4,44 @@
  "timezone": "Europe/Rome",
  "range": {
   "start": "2025-05-01",
-  "end": "2026-12-29"
+  "end": "2026-12-30"
  },
- "data_as_of": "2026-12-29",
+ "data_as_of": "2026-12-30",
  "counts": {
-  "daily": 608,
+  "daily": 609,
   "runs": 505,
   "weekly": 88
  },
  "coverage_daily": {
   "resting_hr": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 556
+   "last": "2026-12-29",
+   "days": 557
   },
   "hrv_ms": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 555
+   "last": "2026-12-29",
+   "days": 556
   },
   "sleep_score": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 556
+   "last": "2026-12-29",
+   "days": 557
   },
   "sleep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 556
+   "last": "2026-12-29",
+   "days": 557
   },
   "deep_h": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 556
+   "last": "2026-12-29",
+   "days": 557
   },
   "rem_h": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 552
+   "last": "2026-12-29",
+   "days": 553
   },
   "body_battery": {
    "first": "2025-05-01",
@@ -60,18 +60,18 @@
   },
   "whoop_recovery": {
    "first": "2026-06-18",
-   "last": "2026-12-28",
-   "days": 73
+   "last": "2026-12-29",
+   "days": 74
   },
   "whoop_strain": {
    "first": "2026-06-17",
-   "last": "2026-12-28",
-   "days": 80
+   "last": "2026-12-29",
+   "days": 81
   },
   "ctl": {
    "first": "2025-05-01",
-   "last": "2026-12-29",
-   "days": 608
+   "last": "2026-12-30",
+   "days": 609
   },
   "weight": {
    "first": "2026-01-17",
@@ -80,8 +80,8 @@
   },
   "anomaly_status": {
    "first": "2025-05-01",
-   "last": "2026-12-28",
-   "days": 548
+   "last": "2026-12-29",
+   "days": 549
   }
  },
  "coverage_runs": {
@@ -96,19 +96,19 @@
  "source_counts": {
   "resting_hr": {
    "garmin": 483,
-   "whoop": 73
+   "whoop": 74
   },
   "hrv_ms": {
    "garmin": 482,
-   "whoop": 73
+   "whoop": 74
   },
   "sleep_h": {
    "garmin": 483,
-   "whoop": 73
+   "whoop": 74
   },
   "sleep_score": {
    "garmin": 483,
-   "whoop": 73
+   "whoop": 74
   }
  },
  "refresh_errors": [
