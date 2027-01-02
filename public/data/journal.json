@@ -657,6 +657,7 @@
     "note": "Notte 31 dicembre→1 gennaio su WHOOP non ancora sincronizzata (fuso di New York); nessuna notte Garmin. Ultimo dato WHOOP (notte 30→31): Recovery 73%, HRV 97,4 ms (lnRMSSD 4,579, dentro la banda 60 gg WHOOP 4,543–4,649), FC a riposo 40 bpm (−2,1 sulla media 60 gg WHOOP di 42,1), sonno 7 h 36′ contro 7 h 39′ di fabbisogno (performance 89%, profondo 1 h 48′, REM 1 h 32′), temperatura cutanea 32,67 °C (sotto la media 60 gg WHOOP di 33,72, non febbrile). Media lnRMSSD ultime 7 notti WHOOP 4,568, in banda. Carico: CTL 50,9, ATL 21,5, TSB +27,0, ACWR 0,27. Nessuna corsa registrata dal 25/12. Settimana 28 dicembre–3 gennaio a 0 km su 45 km massimi.",
     "decision": "Riposo, come da piano per il 1 gennaio. Nessun kettlebell (sospeso fino al rientro del 4 gennaio).",
     "outcome": "Fitness in calo dal Giorno 1 (CTL 61,0→50,9) con forma molto fresca (TSB +22,8→+27,0) dopo sette giorni senza corsa registrata. Su WHOOP: HRV in banda (media 7 notti lnRMSSD 4,568), FC a riposo 40 bpm (−2,1 sulla media 60 gg). FC al passo media dal Giorno 1 +5,0 bpm sull’atteso.",
+    "esito": "Riposo rispettato: nessuna corsa (Garmin carico 0, nessun workout WHOOP), strain WHOOP 4,8 con 16.162 passi, poi volo notturno New York–Roma. Carico: CTL 50,9→49,7, ATL 21,5→18,5, TSB +27,0→+29,4, ACWR 0,27→0,22. Notte in volo su WHOOP: HRV 114,8 ms (lnRMSSD 4,743, sopra la banda), FC a riposo 39 bpm, ma solo 40 min di sonno (recovery 11%).",
     "consiglio": {
       "per": "2027-01-02",
       "cosa": "Riposo.",
@@ -664,6 +665,24 @@
       "perche": "Sequenza concordata in chat per New York: 2/1 riposo e ripresa il 3/1 con la facile 6 km con allunghi. Con ACWR 0,27 e CTL in calo da 61,0 a 50,9 la priorità dal 3/1 è ricostruire volume in Z2 prima del fartlek del 5/1.",
       "poi": [
         "3 gennaio: Facile 6 km con allunghi (spostata dal 2/1).",
+        "5 gennaio: Fartlek 8x90\"."
+      ]
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "day": 37,
+    "status": "OK",
+    "title": "OK: riposo da piano dopo il volo di rientro. lnRMSSD 4,743 sopra banda, FC a riposo 39 bpm; sonno WHOOP solo 40 min, TSB +29,4.",
+    "note": "Notte 1→2 gennaio in volo New York–Roma; nessuna notte Garmin. WHOOP: HRV 114,8 ms (lnRMSSD 4,743, sopra la banda 60 gg WHOOP 4,54–4,65), media lnRMSSD ultime 7 notti 4,628, in banda. FC a riposo 39 bpm (−3,0 sulla media 60 gg WHOOP di 42,0). Recovery 11% (ieri 69%), dovuta al sonno: 40 min contro 8 h 36′ di fabbisogno (04:02–05:00 ora di Roma, performance 16%, efficienza 70,2%, profondo 27′, REM 0, debito 57′). Temperatura cutanea 32,93 °C (−0,75 °C sulla media 60 gg WHOOP di 33,68: verso il basso, non febbrile). SpO2 non disponibile. Carico: CTL 49,7, ATL 18,5, TSB +29,4, ACWR 0,22. Nessuna corsa registrata dal 25/12. Settimana 28 dicembre–3 gennaio a 0 km su 45 km massimi.",
+    "decision": "Riposo, come concordato in chat per il rientro da New York (il 4x4′ norvegese del 2/1 non si fa). Nessun kettlebell. Giornata alla luce naturale, al massimo un pisolino di 20–30 minuti nel primo pomeriggio, a letto all'ora italiana.",
+    "outcome": "Fitness in calo dal Giorno 1 (CTL 61,0→49,7) con forma molto fresca (TSB +22,8→+29,4) dopo otto giorni senza corsa registrata. Su WHOOP: HRV sopra banda (lnRMSSD 4,743, media 7 notti 4,628), FC a riposo 39 bpm (−3,0 sulla media 60 gg); sonno della notte in volo 40 min. FC al passo media dal Giorno 1 +5,0 bpm sull’atteso.",
+    "consiglio": {
+      "per": "2027-01-03",
+      "cosa": "Facile 6 km con allunghi.",
+      "target": "6 km in Z1–Z2 (FC sotto 143 bpm), poi 4–6 allunghi da 20″ a recupero completo; FC al passo entro +8 bpm dall'atteso (29,1 + 31,9 × v).",
+      "perche": "Ripresa del volume fissata al 3/1 dopo otto giorni senza corsa. HRV 7 gg in banda, FC a riposo sotto la media e TSB +29,4 permettono di ripartire; con ACWR 0,22 e CTL sceso da 61,0 a 49,7 la priorità è ricostruire volume in Z2. Se la notte 2→3 resta corta per il fuso, si tiene la facile senza allunghi.",
+      "poi": [
         "5 gennaio: Fartlek 8x90\"."
       ]
     }
